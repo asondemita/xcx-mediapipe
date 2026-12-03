@@ -1,0 +1,14 @@
+{
+  "en": {
+    "mediapipe.entry.name": "MediaPipe",
+    "mediapipe.entry.description": "Detect hands, faces and body poses with the camera."
+  },
+  "ja": {
+    "mediapipe.entry.name": "MediaPipe",
+    "mediapipe.entry.description": "カメラで手・顔・体の動きを見つけます。"
+  },
+  "ja-Hira": {
+    "mediapipe.entry.name": "MediaPipe",
+    "mediapipe.entry.description": "カメラで て・かお・からだ のうごきをみつけます。"
+  }
+}

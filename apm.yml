@@ -1,0 +1,9 @@
+name: xcx-mediapipe
+version: 1.0.0
+description: APM project for xcx-mediapipe
+dependencies:
+  apm:
+  - xcratch/xcratch-skills
+  mcp: []
+includes: auto
+scripts: {}
