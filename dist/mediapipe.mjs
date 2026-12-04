@@ -750,6 +750,451 @@ var toStageY = function toStageY(y) {
   return (0.5 - y) * STAGE_HEIGHT;
 };
 
+/**
+ * The 80 kinds of things the MediaPipe object detector (EfficientDet-Lite0,
+ * trained on COCO) can tell apart, in menu order: the ones children reach
+ * for first, then roughly grouped by theme.
+ * `value` is the label the model reports; `ja` / `hira` / `en` are the names
+ * shown in the menu.
+ * @type {Array.<{value: string, ja: string, hira: string, en: string}>}
+ */
+var OBJECT_LABELS = [{
+  value: 'dog',
+  ja: '犬',
+  hira: 'いぬ',
+  en: 'dog'
+}, {
+  value: 'cat',
+  ja: '猫',
+  hira: 'ねこ',
+  en: 'cat'
+}, {
+  value: 'person',
+  ja: '人',
+  hira: 'ひと',
+  en: 'person'
+}, {
+  value: 'bird',
+  ja: '鳥',
+  hira: 'とり',
+  en: 'bird'
+}, {
+  value: 'horse',
+  ja: '馬',
+  hira: 'うま',
+  en: 'horse'
+}, {
+  value: 'sheep',
+  ja: '羊',
+  hira: 'ひつじ',
+  en: 'sheep'
+}, {
+  value: 'cow',
+  ja: '牛',
+  hira: 'うし',
+  en: 'cow'
+}, {
+  value: 'elephant',
+  ja: 'ゾウ',
+  hira: 'ぞう',
+  en: 'elephant'
+}, {
+  value: 'bear',
+  ja: 'クマ',
+  hira: 'くま',
+  en: 'bear'
+}, {
+  value: 'zebra',
+  ja: 'シマウマ',
+  hira: 'しまうま',
+  en: 'zebra'
+}, {
+  value: 'giraffe',
+  ja: 'キリン',
+  hira: 'きりん',
+  en: 'giraffe'
+}, {
+  value: 'teddy bear',
+  ja: 'ぬいぐるみのクマ',
+  hira: 'ぬいぐるみのくま',
+  en: 'teddy bear'
+}, {
+  value: 'cup',
+  ja: 'コップ',
+  hira: 'こっぷ',
+  en: 'cup'
+}, {
+  value: 'bottle',
+  ja: 'ボトル',
+  hira: 'ぼとる',
+  en: 'bottle'
+}, {
+  value: 'wine glass',
+  ja: 'ワイングラス',
+  hira: 'わいんぐらす',
+  en: 'wine glass'
+}, {
+  value: 'bowl',
+  ja: 'おわん',
+  hira: 'おわん',
+  en: 'bowl'
+}, {
+  value: 'fork',
+  ja: 'フォーク',
+  hira: 'ふぉーく',
+  en: 'fork'
+}, {
+  value: 'knife',
+  ja: 'ナイフ',
+  hira: 'ないふ',
+  en: 'knife'
+}, {
+  value: 'spoon',
+  ja: 'スプーン',
+  hira: 'すぷーん',
+  en: 'spoon'
+}, {
+  value: 'banana',
+  ja: 'バナナ',
+  hira: 'ばなな',
+  en: 'banana'
+}, {
+  value: 'apple',
+  ja: 'りんご',
+  hira: 'りんご',
+  en: 'apple'
+}, {
+  value: 'orange',
+  ja: 'オレンジ',
+  hira: 'おれんじ',
+  en: 'orange'
+}, {
+  value: 'broccoli',
+  ja: 'ブロッコリー',
+  hira: 'ぶろっこりー',
+  en: 'broccoli'
+}, {
+  value: 'carrot',
+  ja: 'にんじん',
+  hira: 'にんじん',
+  en: 'carrot'
+}, {
+  value: 'sandwich',
+  ja: 'サンドイッチ',
+  hira: 'さんどいっち',
+  en: 'sandwich'
+}, {
+  value: 'hot dog',
+  ja: 'ホットドッグ',
+  hira: 'ほっとどっぐ',
+  en: 'hot dog'
+}, {
+  value: 'pizza',
+  ja: 'ピザ',
+  hira: 'ぴざ',
+  en: 'pizza'
+}, {
+  value: 'donut',
+  ja: 'ドーナツ',
+  hira: 'どーなつ',
+  en: 'donut'
+}, {
+  value: 'cake',
+  ja: 'ケーキ',
+  hira: 'けーき',
+  en: 'cake'
+}, {
+  value: 'book',
+  ja: '本',
+  hira: 'ほん',
+  en: 'book'
+}, {
+  value: 'scissors',
+  ja: 'はさみ',
+  hira: 'はさみ',
+  en: 'scissors'
+}, {
+  value: 'clock',
+  ja: '時計',
+  hira: 'とけい',
+  en: 'clock'
+}, {
+  value: 'vase',
+  ja: '花びん',
+  hira: 'かびん',
+  en: 'vase'
+}, {
+  value: 'toothbrush',
+  ja: '歯ブラシ',
+  hira: 'はぶらし',
+  en: 'toothbrush'
+}, {
+  value: 'hair drier',
+  ja: 'ドライヤー',
+  hira: 'どらいやー',
+  en: 'hair drier'
+}, {
+  value: 'cell phone',
+  ja: 'スマートフォン',
+  hira: 'すまーとふぉん',
+  en: 'cell phone'
+}, {
+  value: 'laptop',
+  ja: 'ノートパソコン',
+  hira: 'のーとぱそこん',
+  en: 'laptop'
+}, {
+  value: 'keyboard',
+  ja: 'キーボード',
+  hira: 'きーぼーど',
+  en: 'keyboard'
+}, {
+  value: 'mouse',
+  ja: 'マウス',
+  hira: 'まうす',
+  en: 'mouse'
+}, {
+  value: 'remote',
+  ja: 'リモコン',
+  hira: 'りもこん',
+  en: 'remote'
+}, {
+  value: 'tv',
+  ja: 'テレビ',
+  hira: 'てれび',
+  en: 'tv'
+}, {
+  value: 'backpack',
+  ja: 'リュックサック',
+  hira: 'りゅっくさっく',
+  en: 'backpack'
+}, {
+  value: 'handbag',
+  ja: 'ハンドバッグ',
+  hira: 'はんどばっぐ',
+  en: 'handbag'
+}, {
+  value: 'suitcase',
+  ja: 'スーツケース',
+  hira: 'すーつけーす',
+  en: 'suitcase'
+}, {
+  value: 'umbrella',
+  ja: 'かさ',
+  hira: 'かさ',
+  en: 'umbrella'
+}, {
+  value: 'tie',
+  ja: 'ネクタイ',
+  hira: 'ねくたい',
+  en: 'tie'
+}, {
+  value: 'chair',
+  ja: 'いす',
+  hira: 'いす',
+  en: 'chair'
+}, {
+  value: 'couch',
+  ja: 'ソファ',
+  hira: 'そふぁ',
+  en: 'couch'
+}, {
+  value: 'bed',
+  ja: 'ベッド',
+  hira: 'べっど',
+  en: 'bed'
+}, {
+  value: 'dining table',
+  ja: 'テーブル',
+  hira: 'てーぶる',
+  en: 'dining table'
+}, {
+  value: 'potted plant',
+  ja: '鉢植え',
+  hira: 'はちうえ',
+  en: 'potted plant'
+}, {
+  value: 'toilet',
+  ja: 'トイレ',
+  hira: 'といれ',
+  en: 'toilet'
+}, {
+  value: 'sink',
+  ja: '流し台',
+  hira: 'ながしだい',
+  en: 'sink'
+}, {
+  value: 'refrigerator',
+  ja: '冷蔵庫',
+  hira: 'れいぞうこ',
+  en: 'refrigerator'
+}, {
+  value: 'microwave',
+  ja: '電子レンジ',
+  hira: 'でんしれんじ',
+  en: 'microwave'
+}, {
+  value: 'oven',
+  ja: 'オーブン',
+  hira: 'おーぶん',
+  en: 'oven'
+}, {
+  value: 'toaster',
+  ja: 'トースター',
+  hira: 'とーすたー',
+  en: 'toaster'
+}, {
+  value: 'sports ball',
+  ja: 'ボール',
+  hira: 'ぼーる',
+  en: 'sports ball'
+}, {
+  value: 'frisbee',
+  ja: 'フリスビー',
+  hira: 'ふりすびー',
+  en: 'frisbee'
+}, {
+  value: 'kite',
+  ja: 'たこ',
+  hira: 'たこ',
+  en: 'kite'
+}, {
+  value: 'baseball bat',
+  ja: '野球のバット',
+  hira: 'やきゅうのばっと',
+  en: 'baseball bat'
+}, {
+  value: 'baseball glove',
+  ja: '野球のグローブ',
+  hira: 'やきゅうのぐろーぶ',
+  en: 'baseball glove'
+}, {
+  value: 'tennis racket',
+  ja: 'テニスラケット',
+  hira: 'てにすらけっと',
+  en: 'tennis racket'
+}, {
+  value: 'skateboard',
+  ja: 'スケートボード',
+  hira: 'すけーとぼーど',
+  en: 'skateboard'
+}, {
+  value: 'surfboard',
+  ja: 'サーフボード',
+  hira: 'さーふぼーど',
+  en: 'surfboard'
+}, {
+  value: 'skis',
+  ja: 'スキー板',
+  hira: 'すきーいた',
+  en: 'skis'
+}, {
+  value: 'snowboard',
+  ja: 'スノーボード',
+  hira: 'すのーぼーど',
+  en: 'snowboard'
+}, {
+  value: 'bicycle',
+  ja: '自転車',
+  hira: 'じてんしゃ',
+  en: 'bicycle'
+}, {
+  value: 'motorcycle',
+  ja: 'オートバイ',
+  hira: 'おーとばい',
+  en: 'motorcycle'
+}, {
+  value: 'car',
+  ja: '車',
+  hira: 'くるま',
+  en: 'car'
+}, {
+  value: 'bus',
+  ja: 'バス',
+  hira: 'ばす',
+  en: 'bus'
+}, {
+  value: 'truck',
+  ja: 'トラック',
+  hira: 'とらっく',
+  en: 'truck'
+}, {
+  value: 'train',
+  ja: '電車',
+  hira: 'でんしゃ',
+  en: 'train'
+}, {
+  value: 'airplane',
+  ja: '飛行機',
+  hira: 'ひこうき',
+  en: 'airplane'
+}, {
+  value: 'boat',
+  ja: '船',
+  hira: 'ふね',
+  en: 'boat'
+}, {
+  value: 'traffic light',
+  ja: '信号機',
+  hira: 'しんごうき',
+  en: 'traffic light'
+}, {
+  value: 'stop sign',
+  ja: '止まれの標識',
+  hira: 'とまれのひょうしき',
+  en: 'stop sign'
+}, {
+  value: 'fire hydrant',
+  ja: '消火栓',
+  hira: 'しょうかせん',
+  en: 'fire hydrant'
+}, {
+  value: 'parking meter',
+  ja: 'パーキングメーター',
+  hira: 'ぱーきんぐめーたー',
+  en: 'parking meter'
+}, {
+  value: 'bench',
+  ja: 'ベンチ',
+  hira: 'べんち',
+  en: 'bench'
+}];
+
+/**
+ * Other spellings of the same COCO classes used by some label maps.
+ * @type {object}
+ */
+var LABEL_ALIASES = {
+  'aeroplane': 'airplane',
+  'motorbike': 'motorcycle',
+  'sofa': 'couch',
+  'tvmonitor': 'tv',
+  'pottedplant': 'potted plant',
+  'diningtable': 'dining table',
+  'cellphone': 'cell phone',
+  'mobile phone': 'cell phone',
+  'hair dryer': 'hair drier',
+  'doughnut': 'donut'
+};
+
+/**
+ * Bring a label reported by the model to the spelling used in OBJECT_LABELS.
+ * @param {string} label - category name from the detector.
+ * @returns {string} - normalized label.
+ */
+var normalizeLabel = function normalizeLabel(label) {
+  var key = String(label || '').trim().toLowerCase().replace(/_/g, ' ');
+  return LABEL_ALIASES[key] || key;
+};
+
+/**
+ * @param {string} value - a label of OBJECT_LABELS.
+ * @returns {string} - id of its translation message.
+ */
+var objectMessageId = function objectMessageId(value) {
+  return "mediapipe.object.".concat(value.replace(/ /g, '_'));
+};
+
 var en = {
 	"mediapipe.name": "MediaPipe",
 	"mediapipe.videoToggle": "turn video [VIDEO_STATE]",
@@ -826,7 +1271,92 @@ var en = {
 	"mediapipe.expression.mouthPucker": "mouth pucker",
 	"mediapipe.expression.eyeBlinkRight": "right eye closed",
 	"mediapipe.expression.eyeBlinkLeft": "left eye closed",
-	"mediapipe.expression.browUp": "eyebrows up"
+	"mediapipe.expression.browUp": "eyebrows up",
+	"mediapipe.kind.object": "things",
+	"mediapipe.whenObjectFound": "when [OBJECT] is found",
+	"mediapipe.objectValue": "[OBJECT] [VALUE]",
+	"mediapipe.objectValue.width": "width",
+	"mediapipe.objectValue.height": "height",
+	"mediapipe.object.dog": "dog",
+	"mediapipe.object.cat": "cat",
+	"mediapipe.object.person": "person",
+	"mediapipe.object.bird": "bird",
+	"mediapipe.object.horse": "horse",
+	"mediapipe.object.sheep": "sheep",
+	"mediapipe.object.cow": "cow",
+	"mediapipe.object.elephant": "elephant",
+	"mediapipe.object.bear": "bear",
+	"mediapipe.object.zebra": "zebra",
+	"mediapipe.object.giraffe": "giraffe",
+	"mediapipe.object.teddy_bear": "teddy bear",
+	"mediapipe.object.cup": "cup",
+	"mediapipe.object.bottle": "bottle",
+	"mediapipe.object.wine_glass": "wine glass",
+	"mediapipe.object.bowl": "bowl",
+	"mediapipe.object.fork": "fork",
+	"mediapipe.object.knife": "knife",
+	"mediapipe.object.spoon": "spoon",
+	"mediapipe.object.banana": "banana",
+	"mediapipe.object.apple": "apple",
+	"mediapipe.object.orange": "orange",
+	"mediapipe.object.broccoli": "broccoli",
+	"mediapipe.object.carrot": "carrot",
+	"mediapipe.object.sandwich": "sandwich",
+	"mediapipe.object.hot_dog": "hot dog",
+	"mediapipe.object.pizza": "pizza",
+	"mediapipe.object.donut": "donut",
+	"mediapipe.object.cake": "cake",
+	"mediapipe.object.book": "book",
+	"mediapipe.object.scissors": "scissors",
+	"mediapipe.object.clock": "clock",
+	"mediapipe.object.vase": "vase",
+	"mediapipe.object.toothbrush": "toothbrush",
+	"mediapipe.object.hair_drier": "hair drier",
+	"mediapipe.object.cell_phone": "cell phone",
+	"mediapipe.object.laptop": "laptop",
+	"mediapipe.object.keyboard": "keyboard",
+	"mediapipe.object.mouse": "mouse",
+	"mediapipe.object.remote": "remote",
+	"mediapipe.object.tv": "tv",
+	"mediapipe.object.backpack": "backpack",
+	"mediapipe.object.handbag": "handbag",
+	"mediapipe.object.suitcase": "suitcase",
+	"mediapipe.object.umbrella": "umbrella",
+	"mediapipe.object.tie": "tie",
+	"mediapipe.object.chair": "chair",
+	"mediapipe.object.couch": "couch",
+	"mediapipe.object.bed": "bed",
+	"mediapipe.object.dining_table": "dining table",
+	"mediapipe.object.potted_plant": "potted plant",
+	"mediapipe.object.toilet": "toilet",
+	"mediapipe.object.sink": "sink",
+	"mediapipe.object.refrigerator": "refrigerator",
+	"mediapipe.object.microwave": "microwave",
+	"mediapipe.object.oven": "oven",
+	"mediapipe.object.toaster": "toaster",
+	"mediapipe.object.sports_ball": "sports ball",
+	"mediapipe.object.frisbee": "frisbee",
+	"mediapipe.object.kite": "kite",
+	"mediapipe.object.baseball_bat": "baseball bat",
+	"mediapipe.object.baseball_glove": "baseball glove",
+	"mediapipe.object.tennis_racket": "tennis racket",
+	"mediapipe.object.skateboard": "skateboard",
+	"mediapipe.object.surfboard": "surfboard",
+	"mediapipe.object.skis": "skis",
+	"mediapipe.object.snowboard": "snowboard",
+	"mediapipe.object.bicycle": "bicycle",
+	"mediapipe.object.motorcycle": "motorcycle",
+	"mediapipe.object.car": "car",
+	"mediapipe.object.bus": "bus",
+	"mediapipe.object.truck": "truck",
+	"mediapipe.object.train": "train",
+	"mediapipe.object.airplane": "airplane",
+	"mediapipe.object.boat": "boat",
+	"mediapipe.object.traffic_light": "traffic light",
+	"mediapipe.object.stop_sign": "stop sign",
+	"mediapipe.object.fire_hydrant": "fire hydrant",
+	"mediapipe.object.parking_meter": "parking meter",
+	"mediapipe.object.bench": "bench"
 };
 var ja = {
 	"mediapipe.name": "MediaPipe",
@@ -904,7 +1434,92 @@ var ja = {
 	"mediapipe.expression.mouthPucker": "口をすぼめる",
 	"mediapipe.expression.eyeBlinkRight": "右目を閉じる",
 	"mediapipe.expression.eyeBlinkLeft": "左目を閉じる",
-	"mediapipe.expression.browUp": "まゆを上げる"
+	"mediapipe.expression.browUp": "まゆを上げる",
+	"mediapipe.kind.object": "もの",
+	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
+	"mediapipe.objectValue": "[OBJECT] の [VALUE]",
+	"mediapipe.objectValue.width": "幅",
+	"mediapipe.objectValue.height": "高さ",
+	"mediapipe.object.dog": "犬",
+	"mediapipe.object.cat": "猫",
+	"mediapipe.object.person": "人",
+	"mediapipe.object.bird": "鳥",
+	"mediapipe.object.horse": "馬",
+	"mediapipe.object.sheep": "羊",
+	"mediapipe.object.cow": "牛",
+	"mediapipe.object.elephant": "ゾウ",
+	"mediapipe.object.bear": "クマ",
+	"mediapipe.object.zebra": "シマウマ",
+	"mediapipe.object.giraffe": "キリン",
+	"mediapipe.object.teddy_bear": "ぬいぐるみのクマ",
+	"mediapipe.object.cup": "コップ",
+	"mediapipe.object.bottle": "ボトル",
+	"mediapipe.object.wine_glass": "ワイングラス",
+	"mediapipe.object.bowl": "おわん",
+	"mediapipe.object.fork": "フォーク",
+	"mediapipe.object.knife": "ナイフ",
+	"mediapipe.object.spoon": "スプーン",
+	"mediapipe.object.banana": "バナナ",
+	"mediapipe.object.apple": "りんご",
+	"mediapipe.object.orange": "オレンジ",
+	"mediapipe.object.broccoli": "ブロッコリー",
+	"mediapipe.object.carrot": "にんじん",
+	"mediapipe.object.sandwich": "サンドイッチ",
+	"mediapipe.object.hot_dog": "ホットドッグ",
+	"mediapipe.object.pizza": "ピザ",
+	"mediapipe.object.donut": "ドーナツ",
+	"mediapipe.object.cake": "ケーキ",
+	"mediapipe.object.book": "本",
+	"mediapipe.object.scissors": "はさみ",
+	"mediapipe.object.clock": "時計",
+	"mediapipe.object.vase": "花びん",
+	"mediapipe.object.toothbrush": "歯ブラシ",
+	"mediapipe.object.hair_drier": "ドライヤー",
+	"mediapipe.object.cell_phone": "スマートフォン",
+	"mediapipe.object.laptop": "ノートパソコン",
+	"mediapipe.object.keyboard": "キーボード",
+	"mediapipe.object.mouse": "マウス",
+	"mediapipe.object.remote": "リモコン",
+	"mediapipe.object.tv": "テレビ",
+	"mediapipe.object.backpack": "リュックサック",
+	"mediapipe.object.handbag": "ハンドバッグ",
+	"mediapipe.object.suitcase": "スーツケース",
+	"mediapipe.object.umbrella": "かさ",
+	"mediapipe.object.tie": "ネクタイ",
+	"mediapipe.object.chair": "いす",
+	"mediapipe.object.couch": "ソファ",
+	"mediapipe.object.bed": "ベッド",
+	"mediapipe.object.dining_table": "テーブル",
+	"mediapipe.object.potted_plant": "鉢植え",
+	"mediapipe.object.toilet": "トイレ",
+	"mediapipe.object.sink": "流し台",
+	"mediapipe.object.refrigerator": "冷蔵庫",
+	"mediapipe.object.microwave": "電子レンジ",
+	"mediapipe.object.oven": "オーブン",
+	"mediapipe.object.toaster": "トースター",
+	"mediapipe.object.sports_ball": "ボール",
+	"mediapipe.object.frisbee": "フリスビー",
+	"mediapipe.object.kite": "たこ",
+	"mediapipe.object.baseball_bat": "野球のバット",
+	"mediapipe.object.baseball_glove": "野球のグローブ",
+	"mediapipe.object.tennis_racket": "テニスラケット",
+	"mediapipe.object.skateboard": "スケートボード",
+	"mediapipe.object.surfboard": "サーフボード",
+	"mediapipe.object.skis": "スキー板",
+	"mediapipe.object.snowboard": "スノーボード",
+	"mediapipe.object.bicycle": "自転車",
+	"mediapipe.object.motorcycle": "オートバイ",
+	"mediapipe.object.car": "車",
+	"mediapipe.object.bus": "バス",
+	"mediapipe.object.truck": "トラック",
+	"mediapipe.object.train": "電車",
+	"mediapipe.object.airplane": "飛行機",
+	"mediapipe.object.boat": "船",
+	"mediapipe.object.traffic_light": "信号機",
+	"mediapipe.object.stop_sign": "止まれの標識",
+	"mediapipe.object.fire_hydrant": "消火栓",
+	"mediapipe.object.parking_meter": "パーキングメーター",
+	"mediapipe.object.bench": "ベンチ"
 };
 var translations = {
 	en: en,
@@ -985,7 +1600,92 @@ var translations = {
 	"mediapipe.expression.mouthPucker": "くちをすぼめる",
 	"mediapipe.expression.eyeBlinkRight": "みぎめをとじる",
 	"mediapipe.expression.eyeBlinkLeft": "ひだりめをとじる",
-	"mediapipe.expression.browUp": "まゆをあげる"
+	"mediapipe.expression.browUp": "まゆをあげる",
+	"mediapipe.kind.object": "もの",
+	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
+	"mediapipe.objectValue": "[OBJECT] の [VALUE]",
+	"mediapipe.objectValue.width": "はば",
+	"mediapipe.objectValue.height": "たかさ",
+	"mediapipe.object.dog": "いぬ",
+	"mediapipe.object.cat": "ねこ",
+	"mediapipe.object.person": "ひと",
+	"mediapipe.object.bird": "とり",
+	"mediapipe.object.horse": "うま",
+	"mediapipe.object.sheep": "ひつじ",
+	"mediapipe.object.cow": "うし",
+	"mediapipe.object.elephant": "ぞう",
+	"mediapipe.object.bear": "くま",
+	"mediapipe.object.zebra": "しまうま",
+	"mediapipe.object.giraffe": "きりん",
+	"mediapipe.object.teddy_bear": "ぬいぐるみのくま",
+	"mediapipe.object.cup": "こっぷ",
+	"mediapipe.object.bottle": "ぼとる",
+	"mediapipe.object.wine_glass": "わいんぐらす",
+	"mediapipe.object.bowl": "おわん",
+	"mediapipe.object.fork": "ふぉーく",
+	"mediapipe.object.knife": "ないふ",
+	"mediapipe.object.spoon": "すぷーん",
+	"mediapipe.object.banana": "ばなな",
+	"mediapipe.object.apple": "りんご",
+	"mediapipe.object.orange": "おれんじ",
+	"mediapipe.object.broccoli": "ぶろっこりー",
+	"mediapipe.object.carrot": "にんじん",
+	"mediapipe.object.sandwich": "さんどいっち",
+	"mediapipe.object.hot_dog": "ほっとどっぐ",
+	"mediapipe.object.pizza": "ぴざ",
+	"mediapipe.object.donut": "どーなつ",
+	"mediapipe.object.cake": "けーき",
+	"mediapipe.object.book": "ほん",
+	"mediapipe.object.scissors": "はさみ",
+	"mediapipe.object.clock": "とけい",
+	"mediapipe.object.vase": "かびん",
+	"mediapipe.object.toothbrush": "はぶらし",
+	"mediapipe.object.hair_drier": "どらいやー",
+	"mediapipe.object.cell_phone": "すまーとふぉん",
+	"mediapipe.object.laptop": "のーとぱそこん",
+	"mediapipe.object.keyboard": "きーぼーど",
+	"mediapipe.object.mouse": "まうす",
+	"mediapipe.object.remote": "りもこん",
+	"mediapipe.object.tv": "てれび",
+	"mediapipe.object.backpack": "りゅっくさっく",
+	"mediapipe.object.handbag": "はんどばっぐ",
+	"mediapipe.object.suitcase": "すーつけーす",
+	"mediapipe.object.umbrella": "かさ",
+	"mediapipe.object.tie": "ねくたい",
+	"mediapipe.object.chair": "いす",
+	"mediapipe.object.couch": "そふぁ",
+	"mediapipe.object.bed": "べっど",
+	"mediapipe.object.dining_table": "てーぶる",
+	"mediapipe.object.potted_plant": "はちうえ",
+	"mediapipe.object.toilet": "といれ",
+	"mediapipe.object.sink": "ながしだい",
+	"mediapipe.object.refrigerator": "れいぞうこ",
+	"mediapipe.object.microwave": "でんしれんじ",
+	"mediapipe.object.oven": "おーぶん",
+	"mediapipe.object.toaster": "とーすたー",
+	"mediapipe.object.sports_ball": "ぼーる",
+	"mediapipe.object.frisbee": "ふりすびー",
+	"mediapipe.object.kite": "たこ",
+	"mediapipe.object.baseball_bat": "やきゅうのばっと",
+	"mediapipe.object.baseball_glove": "やきゅうのぐろーぶ",
+	"mediapipe.object.tennis_racket": "てにすらけっと",
+	"mediapipe.object.skateboard": "すけーとぼーど",
+	"mediapipe.object.surfboard": "さーふぼーど",
+	"mediapipe.object.skis": "すきーいた",
+	"mediapipe.object.snowboard": "すのーぼーど",
+	"mediapipe.object.bicycle": "じてんしゃ",
+	"mediapipe.object.motorcycle": "おーとばい",
+	"mediapipe.object.car": "くるま",
+	"mediapipe.object.bus": "ばす",
+	"mediapipe.object.truck": "とらっく",
+	"mediapipe.object.train": "でんしゃ",
+	"mediapipe.object.airplane": "ひこうき",
+	"mediapipe.object.boat": "ふね",
+	"mediapipe.object.traffic_light": "しんごうき",
+	"mediapipe.object.stop_sign": "とまれのひょうしき",
+	"mediapipe.object.fire_hydrant": "しょうかせん",
+	"mediapipe.object.parking_meter": "ぱーきんぐめーたー",
+	"mediapipe.object.bench": "べんち"
 }
 };
 
@@ -1044,6 +1744,13 @@ var MODEL_BASE_URL = 'https://storage.googleapis.com/mediapipe-models';
 var MAX_HANDS = 2;
 var MAX_FACES = 2;
 var MAX_POSES = 2;
+var MAX_OBJECTS = 10;
+
+/**
+ * Things the object detector is less sure about than this are ignored.
+ * @type {number}
+ */
+var OBJECT_SCORE_THRESHOLD = 0.5;
 
 /**
  * The detectors this extension offers. Each is created on first use.
@@ -1095,6 +1802,22 @@ var DETECTORS = {
         },
         runningMode: 'VIDEO',
         numPoses: MAX_POSES
+      });
+    },
+    run: function run(task, video, timestamp) {
+      return task.detectForVideo(video, timestamp);
+    }
+  },
+  object: {
+    create: function create(fileset, delegate) {
+      return Pc.createFromOptions(fileset, {
+        baseOptions: {
+          modelAssetPath: "".concat(MODEL_BASE_URL, "/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite"),
+          delegate: delegate
+        },
+        runningMode: 'VIDEO',
+        maxResults: MAX_OBJECTS,
+        scoreThreshold: OBJECT_SCORE_THRESHOLD
       });
     },
     run: function run(task, video, timestamp) {
@@ -1339,7 +2062,8 @@ var ORDER_LANDMARK = {
 var OVERLAY_COLORS = {
   hand: '#00c853',
   face: '#00b0ff',
-  pose: '#ff6d00'
+  pose: '#ff6d00',
+  object: '#d500f9'
 };
 
 /**
@@ -1376,27 +2100,33 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     this._enabled = {
       hand: false,
       face: false,
-      pose: false
+      pose: false,
+      object: false
     };
 
     // Latest detections per kind, ordered left to right on the stage.
     // Each item: {landmarks: [{x, y}] (normalized), ...kind-specific}.
+    // Objects have no landmarks: {label, score, x, y, width, height}
+    // (normalized box center and size), ordered most certain first.
     this._detections = {
       hand: [],
       face: [],
-      pose: []
+      pose: [],
+      object: []
     };
 
     // Loaded MediaPipe tasks and their in-flight load promises.
     this._tasks = {
       hand: null,
       face: null,
-      pose: null
+      pose: null,
+      object: null
     };
     this._taskPromises = {
       hand: null,
       face: null,
-      pose: null
+      pose: null,
+      object: null
     };
     this._filesetPromise = null;
 
@@ -1667,6 +2397,41 @@ var ExtensionBlocks = /*#__PURE__*/function () {
               defaultValue: 'x'
             }
           }
+        }, '---', {
+          opcode: 'whenObjectFound',
+          blockType: BlockType.HAT,
+          text: formatMessage({
+            id: 'mediapipe.whenObjectFound',
+            default: '[OBJECT] がみつかったとき',
+            description: 'runs when the chosen kind of thing comes into view'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            }
+          }
+        }, {
+          opcode: 'objectValue',
+          blockType: BlockType.REPORTER,
+          text: formatMessage({
+            id: 'mediapipe.objectValue',
+            default: '[OBJECT] の [VALUE]',
+            description: 'stage position or size of the chosen kind of thing'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            },
+            VALUE: {
+              type: ArgumentType.STRING,
+              menu: 'objectValueMenu',
+              defaultValue: 'x'
+            }
+          }
         }],
         menus: {
           videoStateMenu: {
@@ -1709,6 +2474,14 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           expressionMenu: {
             acceptReporters: false,
             items: 'getExpressionMenu'
+          },
+          objectMenu: {
+            acceptReporters: false,
+            items: 'getObjectMenu'
+          },
+          objectValueMenu: {
+            acceptReporters: false,
+            items: 'getObjectValueMenu'
           }
         }
       };
@@ -1767,6 +2540,10 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         value: 'pose',
         id: 'mediapipe.kind.pose',
         default: '体'
+      }, {
+        value: 'object',
+        id: 'mediapipe.kind.object',
+        default: 'もの'
       }]);
     }
   }, {
@@ -1840,6 +2617,38 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     key: "getExpressionMenu",
     value: function getExpressionMenu() {
       return this._menuItems(EXPRESSIONS);
+    }
+  }, {
+    key: "getObjectMenu",
+    value: function getObjectMenu() {
+      return this._menuItems(OBJECT_LABELS.map(function (label) {
+        return {
+          value: label.value,
+          id: objectMessageId(label.value),
+          default: label.ja
+        };
+      }));
+    }
+  }, {
+    key: "getObjectValueMenu",
+    value: function getObjectValueMenu() {
+      return this._menuItems([{
+        value: 'x',
+        id: 'mediapipe.axis.x',
+        default: 'x座標'
+      }, {
+        value: 'y',
+        id: 'mediapipe.axis.y',
+        default: 'y座標'
+      }, {
+        value: 'width',
+        id: 'mediapipe.objectValue.width',
+        default: '幅'
+      }, {
+        value: 'height',
+        id: 'mediapipe.objectValue.height',
+        default: '高さ'
+      }]);
     }
 
     // ---- Video ----
@@ -2047,7 +2856,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         var task = _this6._tasks[kind];
         if (!_this6._enabled[kind] || !task) return;
         try {
-          _this6._setResult(kind, DETECTORS[kind].run(task, video, timestamp));
+          _this6._setResult(kind, DETECTORS[kind].run(task, video, timestamp), video);
         } catch (error) {
           // eslint-disable-next-line no-console
           console.warn("MediaPipe: ".concat(kind, " detection failed"), error);
@@ -2061,10 +2870,16 @@ var ExtensionBlocks = /*#__PURE__*/function () {
      * of the stage to the right.
      * @param {string} kind - key of DETECTORS.
      * @param {object} result - result object of the MediaPipe task.
+     * @param {object} [frame] - the analyzed frame ({videoWidth, videoHeight}),
+     *   needed for objects, whose boxes are reported in pixels.
      */
   }, {
     key: "_setResult",
-    value: function _setResult(kind, result) {
+    value: function _setResult(kind, result, frame) {
+      if (kind === 'object') {
+        this._detections.object = this._objectDetections(result, frame);
+        return;
+      }
       var lists = result && result[DETECTORS[kind].landmarksKey] || [];
       var detections = lists.map(function (landmarks, i) {
         var detection = {
@@ -2095,6 +2910,59 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         return orderX(a) - orderX(b);
       });
       this._detections[kind] = detections;
+    }
+
+    /**
+     * Convert an object detector result to normalized boxes, most certain first.
+     * @param {object} result - result object of the object detector.
+     * @param {object} frame - the analyzed frame ({videoWidth, videoHeight}).
+     * @returns {Array} - list of {label, score, x, y, width, height}.
+     */
+  }, {
+    key: "_objectDetections",
+    value: function _objectDetections(result, frame) {
+      var frameWidth = frame && frame.videoWidth;
+      var frameHeight = frame && frame.videoHeight;
+      if (!frameWidth || !frameHeight) return [];
+      var objects = [];
+      (result && result.detections || []).forEach(function (detection) {
+        var category = detection.categories && detection.categories[0];
+        var box = detection.boundingBox;
+        if (!category || !box) return;
+        // Keep the part of the box that is inside the frame.
+        var left = Math.max(0, box.originX);
+        var top = Math.max(0, box.originY);
+        var right = Math.min(frameWidth, box.originX + box.width);
+        var bottom = Math.min(frameHeight, box.originY + box.height);
+        if (right <= left || bottom <= top) return;
+        objects.push({
+          label: normalizeLabel(category.categoryName),
+          score: category.score,
+          x: (left + right) / 2 / frameWidth,
+          y: (top + bottom) / 2 / frameHeight,
+          width: (right - left) / frameWidth,
+          height: (bottom - top) / frameHeight
+        });
+      });
+      objects.sort(function (a, b) {
+        return b.score - a.score;
+      });
+      return objects;
+    }
+
+    /**
+     * The detected thing of a kind. When several are in view, the one the
+     * detector is most certain about.
+     * @param {*} label - value of the object menu.
+     * @returns {?object} - the object detection, or null when there is none.
+     */
+  }, {
+    key: "_objectFor",
+    value: function _objectFor(label) {
+      var key = normalizeLabel(Cast.toString(label));
+      return this._detections.object.find(function (object) {
+        return object.label === key;
+      }) || null;
     }
 
     /**
@@ -2220,6 +3088,29 @@ var ExtensionBlocks = /*#__PURE__*/function () {
       return this._coordinate(this._detectionAt('pose', args.PERSON), args.PART, args.AXIS);
     }
 
+    // ---- Blocks: things ----
+  }, {
+    key: "whenObjectFound",
+    value: function whenObjectFound(args) {
+      return Boolean(this._objectFor(args.OBJECT));
+    }
+  }, {
+    key: "objectValue",
+    value: function objectValue(args) {
+      var object = this._objectFor(args.OBJECT);
+      if (!object) return '';
+      switch (Cast.toString(args.VALUE)) {
+        case 'y':
+          return round1(toStageY(object.y));
+        case 'width':
+          return round1(object.width * STAGE_WIDTH);
+        case 'height':
+          return round1(object.height * STAGE_HEIGHT);
+        default:
+          return round1(toStageX(object.x, this._isMirrored()));
+      }
+    }
+
     // ---- Landmark overlay ----
   }, {
     key: "setLandmarksVisible",
@@ -2270,6 +3161,9 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             y: (STAGE_HEIGHT / 2 - toStageY(landmark.y)) * OVERLAY_SCALE
           };
         };
+        this._detections.object.forEach(function (object) {
+          _this7._drawBox(ctx, object, mirror);
+        });
         this._detections.face.forEach(function (face) {
           _this7._drawLines(ctx, face.landmarks, dc.FACE_LANDMARKS_CONTOURS, OVERLAY_COLORS.face, 1.5, point);
         });
@@ -2302,6 +3196,43 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         ctx.lineTo(to.x, to.y);
       });
       ctx.stroke();
+    }
+
+    /**
+     * Draw the box of a detected thing with its name.
+     * @param {CanvasRenderingContext2D} ctx - drawing context.
+     * @param {object} object - an object detection.
+     * @param {boolean} mirror - whether the video preview is mirrored.
+     */
+  }, {
+    key: "_drawBox",
+    value: function _drawBox(ctx, object, mirror) {
+      var width = object.width * STAGE_WIDTH * OVERLAY_SCALE;
+      var height = object.height * STAGE_HEIGHT * OVERLAY_SCALE;
+      var left = (toStageX(object.x, mirror) + STAGE_WIDTH / 2) * OVERLAY_SCALE - width / 2;
+      var top = (STAGE_HEIGHT / 2 - toStageY(object.y)) * OVERLAY_SCALE - height / 2;
+      ctx.strokeStyle = OVERLAY_COLORS.object;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(left, top, width, height);
+      var known = OBJECT_LABELS.find(function (label) {
+        return label.value === object.label;
+      });
+      var name = known ? formatMessage({
+        id: objectMessageId(known.value),
+        default: known.ja,
+        description: 'menu item'
+      }) : object.label;
+      ctx.font = "bold ".concat(12 * OVERLAY_SCALE, "px sans-serif");
+      ctx.textBaseline = 'top';
+      var padding = 3 * OVERLAY_SCALE;
+      var labelWidth = ctx.measureText(name).width + padding * 2;
+      var labelHeight = 16 * OVERLAY_SCALE;
+      // Keep the name inside the stage when the box touches the top edge.
+      var labelTop = Math.max(0, top - labelHeight);
+      ctx.fillStyle = OVERLAY_COLORS.object;
+      ctx.fillRect(left - 2, labelTop, labelWidth, labelHeight);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(name, left - 2 + padding, labelTop + 2 * OVERLAY_SCALE);
     }
   }, {
     key: "_drawDots",

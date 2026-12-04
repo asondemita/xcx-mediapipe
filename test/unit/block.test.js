@@ -208,6 +208,96 @@ describe("blockClass", () => {
         expect(block.posePosition({ PERSON: 2, PART: "16", AXIS: "x" })).toBe(192);
     });
 
+    const objectResult = objects => ({
+        detections: objects.map(o => ({
+            categories: [{ categoryName: o.name, score: o.score }],
+            boundingBox: { originX: o.box[0], originY: o.box[1], width: o.box[2], height: o.box[3] },
+            keypoints: []
+        }))
+    });
+    const frame = { videoWidth: 640, videoHeight: 480 };
+
+    test("object menu lists the 80 kinds with dog and cat first", () => {
+        const block = new blockClass(makeRuntime());
+        const items = block.getObjectMenu();
+        expect(items.length).toBe(80);
+        expect(new Set(items.map(item => item.value)).size).toBe(80);
+        expect(items[0]).toEqual({ text: "犬", value: "dog" });
+        expect(items[1]).toEqual({ text: "猫", value: "cat" });
+    });
+
+    test("an object reports its box center and size in stage units", () => {
+        const block = new blockClass(makeRuntime(false));
+        // box 160x120 px at (80, 60) in a 640x480 frame: center (160, 120)
+        block._setResult("object", objectResult([
+            { name: "dog", score: 0.8, box: [80, 60, 160, 120] }
+        ]), frame);
+        expect(block.whenObjectFound({ OBJECT: "dog" })).toBe(true);
+        expect(block.whenObjectFound({ OBJECT: "cat" })).toBe(false);
+        expect(block.objectValue({ OBJECT: "dog", VALUE: "x" })).toBe(-120);
+        expect(block.objectValue({ OBJECT: "dog", VALUE: "y" })).toBe(90);
+        expect(block.objectValue({ OBJECT: "dog", VALUE: "width" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "dog", VALUE: "height" })).toBe(90);
+        expect(block.objectValue({ OBJECT: "cat", VALUE: "x" })).toBe("");
+        expect(block.objectValue({ OBJECT: "cat", VALUE: "width" })).toBe("");
+    });
+
+    test("object x follows the mirrored video", () => {
+        const block = new blockClass(makeRuntime(true));
+        block._setResult("object", objectResult([
+            { name: "cat", score: 0.8, box: [80, 60, 160, 120] }
+        ]), frame);
+        expect(block.objectValue({ OBJECT: "cat", VALUE: "x" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "cat", VALUE: "width" })).toBe(120);
+    });
+
+    test("with several of a kind the most certain one is used", () => {
+        const block = new blockClass(makeRuntime(false));
+        block._setResult("object", objectResult([
+            { name: "dog", score: 0.6, box: [0, 0, 64, 48] },
+            { name: "dog", score: 0.9, box: [320, 240, 320, 240] },
+            { name: "cat", score: 0.7, box: [0, 240, 64, 48] }
+        ]), frame);
+        expect(block.objectValue({ OBJECT: "dog", VALUE: "x" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "dog", VALUE: "width" })).toBe(240);
+        expect(block.objectValue({ OBJECT: "cat", VALUE: "width" })).toBe(48);
+    });
+
+    test("a box reaching outside the frame is clipped to it", () => {
+        const block = new blockClass(makeRuntime(false));
+        block._setResult("object", objectResult([
+            { name: "person", score: 0.9, box: [-64, -48, 384, 288] }
+        ]), frame);
+        // visible part: 0..320 x 0..240
+        expect(block.objectValue({ OBJECT: "person", VALUE: "width" })).toBe(240);
+        expect(block.objectValue({ OBJECT: "person", VALUE: "height" })).toBe(180);
+        expect(block.objectValue({ OBJECT: "person", VALUE: "x" })).toBe(-120);
+        expect(block.objectValue({ OBJECT: "person", VALUE: "y" })).toBe(90);
+    });
+
+    test("other spellings of a label match the menu value", () => {
+        const block = new blockClass(makeRuntime(false));
+        block._setResult("object", objectResult([
+            { name: "Cell_Phone", score: 0.9, box: [0, 0, 64, 48] },
+            { name: "sofa", score: 0.8, box: [0, 0, 64, 48] }
+        ]), frame);
+        expect(block.whenObjectFound({ OBJECT: "cell phone" })).toBe(true);
+        expect(block.whenObjectFound({ OBJECT: "couch" })).toBe(true);
+    });
+
+    test("object results are empty without a frame size or detections", () => {
+        const block = new blockClass(makeRuntime());
+        block._setResult("object", objectResult([
+            { name: "dog", score: 0.8, box: [80, 60, 160, 120] }
+        ]), frame);
+        block._setResult("object", { detections: [] }, frame);
+        expect(block.whenObjectFound({ OBJECT: "dog" })).toBe(false);
+        block._setResult("object", objectResult([
+            { name: "dog", score: 0.8, box: [80, 60, 160, 120] }
+        ]), undefined);
+        expect(block.whenObjectFound({ OBJECT: "dog" })).toBe(false);
+    });
+
     test("stopping a detector clears its results only", () => {
         const block = new blockClass(makeRuntime());
         block._setResult("hand", handResult([

@@ -2,12 +2,14 @@ import {
     FilesetResolver,
     GestureRecognizer,
     FaceLandmarker,
-    PoseLandmarker
+    PoseLandmarker,
+    ObjectDetector
 } from '@mediapipe/tasks-vision';
 import BlockType from '../../extension-support/block-type';
 import ArgumentType from '../../extension-support/argument-type';
 import Cast from '../../util/cast';
 import {STAGE_WIDTH, STAGE_HEIGHT, toStageX, toStageY} from './stage-coordinates';
+import {OBJECT_LABELS, normalizeLabel, objectMessageId} from './object-labels';
 import translations from './translations.json';
 import blockIcon from './block-icon.svg';
 import menuIcon from './menu-icon.svg';
@@ -67,6 +69,13 @@ const MODEL_BASE_URL = 'https://storage.googleapis.com/mediapipe-models';
 const MAX_HANDS = 2;
 const MAX_FACES = 2;
 const MAX_POSES = 2;
+const MAX_OBJECTS = 10;
+
+/**
+ * Things the object detector is less sure about than this are ignored.
+ * @type {number}
+ */
+const OBJECT_SCORE_THRESHOLD = 0.5;
 
 /**
  * The detectors this extension offers. Each is created on first use.
@@ -112,6 +121,19 @@ const DETECTORS = {
             },
             runningMode: 'VIDEO',
             numPoses: MAX_POSES
+        }),
+        run: (task, video, timestamp) => task.detectForVideo(video, timestamp)
+    },
+    object: {
+        create: (fileset, delegate) => ObjectDetector.createFromOptions(fileset, {
+            baseOptions: {
+                modelAssetPath:
+                    `${MODEL_BASE_URL}/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite`,
+                delegate
+            },
+            runningMode: 'VIDEO',
+            maxResults: MAX_OBJECTS,
+            scoreThreshold: OBJECT_SCORE_THRESHOLD
         }),
         run: (task, video, timestamp) => task.detectForVideo(video, timestamp)
     }
@@ -227,7 +249,7 @@ const ORDER_LANDMARK = {hand: 0, face: 1, pose: 0};
 /**
  * Colors of the landmark overlay.
  */
-const OVERLAY_COLORS = {hand: '#00c853', face: '#00b0ff', pose: '#ff6d00'};
+const OVERLAY_COLORS = {hand: '#00c853', face: '#00b0ff', pose: '#ff6d00', object: '#d500f9'};
 
 /**
  * The overlay canvas is drawn at twice the stage size to stay sharp.
@@ -310,15 +332,17 @@ class ExtensionBlocks {
         }
 
         // Which detectors are running.
-        this._enabled = {hand: false, face: false, pose: false};
+        this._enabled = {hand: false, face: false, pose: false, object: false};
 
         // Latest detections per kind, ordered left to right on the stage.
         // Each item: {landmarks: [{x, y}] (normalized), ...kind-specific}.
-        this._detections = {hand: [], face: [], pose: []};
+        // Objects have no landmarks: {label, score, x, y, width, height}
+        // (normalized box center and size), ordered most certain first.
+        this._detections = {hand: [], face: [], pose: [], object: []};
 
         // Loaded MediaPipe tasks and their in-flight load promises.
-        this._tasks = {hand: null, face: null, pose: null};
-        this._taskPromises = {hand: null, face: null, pose: null};
+        this._tasks = {hand: null, face: null, pose: null, object: null};
+        this._taskPromises = {hand: null, face: null, pose: null, object: null};
         this._filesetPromise = null;
 
         // Detection loop state.
@@ -545,6 +569,32 @@ class ExtensionBlocks {
                         PART: {type: ArgumentType.STRING, menu: 'posePartMenu', defaultValue: '0'},
                         AXIS: {type: ArgumentType.STRING, menu: 'axisMenu', defaultValue: 'x'}
                     }
+                },
+                '---',
+                {
+                    opcode: 'whenObjectFound',
+                    blockType: BlockType.HAT,
+                    text: formatMessage({
+                        id: 'mediapipe.whenObjectFound',
+                        default: '[OBJECT] がみつかったとき',
+                        description: 'runs when the chosen kind of thing comes into view'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
+                    }
+                },
+                {
+                    opcode: 'objectValue',
+                    blockType: BlockType.REPORTER,
+                    text: formatMessage({
+                        id: 'mediapipe.objectValue',
+                        default: '[OBJECT] の [VALUE]',
+                        description: 'stage position or size of the chosen kind of thing'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'},
+                        VALUE: {type: ArgumentType.STRING, menu: 'objectValueMenu', defaultValue: 'x'}
+                    }
                 }
             ],
             menus: {
@@ -558,7 +608,9 @@ class ExtensionBlocks {
                 handPartMenu: {acceptReporters: true, items: 'getHandPartMenu'},
                 facePartMenu: {acceptReporters: true, items: 'getFacePartMenu'},
                 posePartMenu: {acceptReporters: true, items: 'getPosePartMenu'},
-                expressionMenu: {acceptReporters: false, items: 'getExpressionMenu'}
+                expressionMenu: {acceptReporters: false, items: 'getExpressionMenu'},
+                objectMenu: {acceptReporters: false, items: 'getObjectMenu'},
+                objectValueMenu: {acceptReporters: false, items: 'getObjectValueMenu'}
             }
         };
     }
@@ -589,7 +641,8 @@ class ExtensionBlocks {
         return this._menuItems([
             {value: 'hand', id: 'mediapipe.kind.hand', default: '手'},
             {value: 'face', id: 'mediapipe.kind.face', default: '顔'},
-            {value: 'pose', id: 'mediapipe.kind.pose', default: '体'}
+            {value: 'pose', id: 'mediapipe.kind.pose', default: '体'},
+            {value: 'object', id: 'mediapipe.kind.object', default: 'もの'}
         ]);
     }
 
@@ -634,6 +687,23 @@ class ExtensionBlocks {
 
     getExpressionMenu () {
         return this._menuItems(EXPRESSIONS);
+    }
+
+    getObjectMenu () {
+        return this._menuItems(OBJECT_LABELS.map(label => ({
+            value: label.value,
+            id: objectMessageId(label.value),
+            default: label.ja
+        })));
+    }
+
+    getObjectValueMenu () {
+        return this._menuItems([
+            {value: 'x', id: 'mediapipe.axis.x', default: 'x座標'},
+            {value: 'y', id: 'mediapipe.axis.y', default: 'y座標'},
+            {value: 'width', id: 'mediapipe.objectValue.width', default: '幅'},
+            {value: 'height', id: 'mediapipe.objectValue.height', default: '高さ'}
+        ]);
     }
 
     // ---- Video ----
@@ -809,7 +879,7 @@ class ExtensionBlocks {
             const task = this._tasks[kind];
             if (!this._enabled[kind] || !task) return;
             try {
-                this._setResult(kind, DETECTORS[kind].run(task, video, timestamp));
+                this._setResult(kind, DETECTORS[kind].run(task, video, timestamp), video);
             } catch (error) {
                 // eslint-disable-next-line no-console
                 console.warn(`MediaPipe: ${kind} detection failed`, error);
@@ -823,8 +893,14 @@ class ExtensionBlocks {
      * of the stage to the right.
      * @param {string} kind - key of DETECTORS.
      * @param {object} result - result object of the MediaPipe task.
+     * @param {object} [frame] - the analyzed frame ({videoWidth, videoHeight}),
+     *   needed for objects, whose boxes are reported in pixels.
      */
-    _setResult (kind, result) {
+    _setResult (kind, result, frame) {
+        if (kind === 'object') {
+            this._detections.object = this._objectDetections(result, frame);
+            return;
+        }
         const lists = (result && result[DETECTORS[kind].landmarksKey]) || [];
         const detections = lists.map((landmarks, i) => {
             const detection = {landmarks};
@@ -851,6 +927,51 @@ class ExtensionBlocks {
         };
         detections.sort((a, b) => orderX(a) - orderX(b));
         this._detections[kind] = detections;
+    }
+
+    /**
+     * Convert an object detector result to normalized boxes, most certain first.
+     * @param {object} result - result object of the object detector.
+     * @param {object} frame - the analyzed frame ({videoWidth, videoHeight}).
+     * @returns {Array} - list of {label, score, x, y, width, height}.
+     */
+    _objectDetections (result, frame) {
+        const frameWidth = frame && frame.videoWidth;
+        const frameHeight = frame && frame.videoHeight;
+        if (!frameWidth || !frameHeight) return [];
+        const objects = [];
+        ((result && result.detections) || []).forEach(detection => {
+            const category = detection.categories && detection.categories[0];
+            const box = detection.boundingBox;
+            if (!category || !box) return;
+            // Keep the part of the box that is inside the frame.
+            const left = Math.max(0, box.originX);
+            const top = Math.max(0, box.originY);
+            const right = Math.min(frameWidth, box.originX + box.width);
+            const bottom = Math.min(frameHeight, box.originY + box.height);
+            if (right <= left || bottom <= top) return;
+            objects.push({
+                label: normalizeLabel(category.categoryName),
+                score: category.score,
+                x: (left + right) / 2 / frameWidth,
+                y: (top + bottom) / 2 / frameHeight,
+                width: (right - left) / frameWidth,
+                height: (bottom - top) / frameHeight
+            });
+        });
+        objects.sort((a, b) => b.score - a.score);
+        return objects;
+    }
+
+    /**
+     * The detected thing of a kind. When several are in view, the one the
+     * detector is most certain about.
+     * @param {*} label - value of the object menu.
+     * @returns {?object} - the object detection, or null when there is none.
+     */
+    _objectFor (label) {
+        const key = normalizeLabel(Cast.toString(label));
+        return this._detections.object.find(object => object.label === key) || null;
     }
 
     /**
@@ -948,6 +1069,23 @@ class ExtensionBlocks {
         return this._coordinate(this._detectionAt('pose', args.PERSON), args.PART, args.AXIS);
     }
 
+    // ---- Blocks: things ----
+
+    whenObjectFound (args) {
+        return Boolean(this._objectFor(args.OBJECT));
+    }
+
+    objectValue (args) {
+        const object = this._objectFor(args.OBJECT);
+        if (!object) return '';
+        switch (Cast.toString(args.VALUE)) {
+        case 'y': return round1(toStageY(object.y));
+        case 'width': return round1(object.width * STAGE_WIDTH);
+        case 'height': return round1(object.height * STAGE_HEIGHT);
+        default: return round1(toStageX(object.x, this._isMirrored()));
+        }
+    }
+
     // ---- Landmark overlay ----
 
     setLandmarksVisible (args) {
@@ -990,6 +1128,9 @@ class ExtensionBlocks {
                 x: (toStageX(landmark.x, mirror) + (STAGE_WIDTH / 2)) * OVERLAY_SCALE,
                 y: ((STAGE_HEIGHT / 2) - toStageY(landmark.y)) * OVERLAY_SCALE
             });
+            this._detections.object.forEach(object => {
+                this._drawBox(ctx, object, mirror);
+            });
             this._detections.face.forEach(face => {
                 this._drawLines(ctx, face.landmarks, FaceLandmarker.FACE_LANDMARKS_CONTOURS,
                     OVERLAY_COLORS.face, 1.5, point);
@@ -1024,6 +1165,37 @@ class ExtensionBlocks {
             ctx.lineTo(to.x, to.y);
         });
         ctx.stroke();
+    }
+
+    /**
+     * Draw the box of a detected thing with its name.
+     * @param {CanvasRenderingContext2D} ctx - drawing context.
+     * @param {object} object - an object detection.
+     * @param {boolean} mirror - whether the video preview is mirrored.
+     */
+    _drawBox (ctx, object, mirror) {
+        const width = object.width * STAGE_WIDTH * OVERLAY_SCALE;
+        const height = object.height * STAGE_HEIGHT * OVERLAY_SCALE;
+        const left = ((toStageX(object.x, mirror) + (STAGE_WIDTH / 2)) * OVERLAY_SCALE) - (width / 2);
+        const top = (((STAGE_HEIGHT / 2) - toStageY(object.y)) * OVERLAY_SCALE) - (height / 2);
+        ctx.strokeStyle = OVERLAY_COLORS.object;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(left, top, width, height);
+        const known = OBJECT_LABELS.find(label => label.value === object.label);
+        const name = known ?
+            formatMessage({id: objectMessageId(known.value), default: known.ja, description: 'menu item'}) :
+            object.label;
+        ctx.font = `bold ${12 * OVERLAY_SCALE}px sans-serif`;
+        ctx.textBaseline = 'top';
+        const padding = 3 * OVERLAY_SCALE;
+        const labelWidth = ctx.measureText(name).width + (padding * 2);
+        const labelHeight = 16 * OVERLAY_SCALE;
+        // Keep the name inside the stage when the box touches the top edge.
+        const labelTop = Math.max(0, top - labelHeight);
+        ctx.fillStyle = OVERLAY_COLORS.object;
+        ctx.fillRect(left - 2, labelTop, labelWidth, labelHeight);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(name, left - 2 + padding, labelTop + (2 * OVERLAY_SCALE));
     }
 
     _drawDots (ctx, landmarks, color, radius, point) {
