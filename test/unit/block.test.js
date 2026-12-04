@@ -102,6 +102,7 @@ describe("blockClass", () => {
         expect(block.isHandGesture({ HAND: "1", GESTURE: "Open_Palm" })).toBe(false);
         expect(block.whenGesture({ GESTURE: "Open_Palm" })).toBe(false);
         expect(block.isObjectFound({ OBJECT: "cat" })).toBe(false);
+        expect(block.objectCount({ OBJECT: "cat" })).toBe(0);
         expect(block.facePosition({ FACE: 1, PART: "1", AXIS: "x" })).toBe("");
         expect(block.faceExpression({ FACE: 1, EXPRESSION: "smile" })).toBe(0);
         expect(block.posePosition({ PERSON: 1, PART: "0", AXIS: "y" })).toBe("");
@@ -237,12 +238,12 @@ describe("blockClass", () => {
         expect(block.whenObjectFound({ OBJECT: "cat" })).toBe(false);
         expect(block.isObjectFound({ OBJECT: "dog" })).toBe(true);
         expect(block.isObjectFound({ OBJECT: "cat" })).toBe(false);
-        expect(block.objectValue({ OBJECT: "dog", VALUE: "x" })).toBe(-120);
-        expect(block.objectValue({ OBJECT: "dog", VALUE: "y" })).toBe(90);
-        expect(block.objectValue({ OBJECT: "dog", VALUE: "width" })).toBe(120);
-        expect(block.objectValue({ OBJECT: "dog", VALUE: "height" })).toBe(90);
-        expect(block.objectValue({ OBJECT: "cat", VALUE: "x" })).toBe("");
-        expect(block.objectValue({ OBJECT: "cat", VALUE: "width" })).toBe("");
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "x" })).toBe(-120);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "y" })).toBe(90);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "width" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "height" })).toBe(90);
+        expect(block.objectValue({ OBJECT: "cat", NUMBER: 1, VALUE: "x" })).toBe("");
+        expect(block.objectValue({ OBJECT: "cat", NUMBER: 1, VALUE: "width" })).toBe("");
     });
 
     test("object x follows the mirrored video", () => {
@@ -250,20 +251,41 @@ describe("blockClass", () => {
         block._setResult("object", objectResult([
             { name: "cat", score: 0.8, box: [80, 60, 160, 120] }
         ]), frame);
-        expect(block.objectValue({ OBJECT: "cat", VALUE: "x" })).toBe(120);
-        expect(block.objectValue({ OBJECT: "cat", VALUE: "width" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "cat", NUMBER: 1, VALUE: "x" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "cat", NUMBER: 1, VALUE: "width" })).toBe(120);
     });
 
-    test("with several of a kind the most certain one is used", () => {
+    test("things of a kind are counted and numbered from the left", () => {
         const block = new blockClass(makeRuntime(false));
+        // The more certain dog is on the right: numbering follows position, not score.
         block._setResult("object", objectResult([
-            { name: "dog", score: 0.6, box: [0, 0, 64, 48] },
             { name: "dog", score: 0.9, box: [320, 240, 320, 240] },
-            { name: "cat", score: 0.7, box: [0, 240, 64, 48] }
+            { name: "cat", score: 0.7, box: [0, 240, 64, 48] },
+            { name: "dog", score: 0.6, box: [0, 0, 64, 48] }
         ]), frame);
-        expect(block.objectValue({ OBJECT: "dog", VALUE: "x" })).toBe(120);
-        expect(block.objectValue({ OBJECT: "dog", VALUE: "width" })).toBe(240);
-        expect(block.objectValue({ OBJECT: "cat", VALUE: "width" })).toBe(48);
+        expect(block.objectCount({ OBJECT: "dog" })).toBe(2);
+        expect(block.objectCount({ OBJECT: "cat" })).toBe(1);
+        expect(block.objectCount({ OBJECT: "bird" })).toBe(0);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "x" })).toBe(-216);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "width" })).toBe(48);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 2, VALUE: "x" })).toBe(120);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 2, VALUE: "width" })).toBe(240);
+        expect(block.objectValue({ OBJECT: "cat", NUMBER: 1, VALUE: "width" })).toBe(48);
+        // numbers outside 1..count report empty
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 3, VALUE: "x" })).toBe("");
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 0, VALUE: "x" })).toBe("");
+        expect(block.objectValue({ OBJECT: "cat", NUMBER: 2, VALUE: "x" })).toBe("");
+    });
+
+    test("numbering from the left follows the mirrored video", () => {
+        const block = new blockClass(makeRuntime(true));
+        block._setResult("object", objectResult([
+            { name: "dog", score: 0.9, box: [320, 240, 320, 240] },
+            { name: "dog", score: 0.6, box: [0, 0, 64, 48] }
+        ]), frame);
+        // mirrored: the dog at the right of the image is on the left of the stage
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 1, VALUE: "x" })).toBe(-120);
+        expect(block.objectValue({ OBJECT: "dog", NUMBER: 2, VALUE: "x" })).toBe(216);
     });
 
     test("a box reaching outside the frame is clipped to it", () => {
@@ -272,10 +294,10 @@ describe("blockClass", () => {
             { name: "person", score: 0.9, box: [-64, -48, 384, 288] }
         ]), frame);
         // visible part: 0..320 x 0..240
-        expect(block.objectValue({ OBJECT: "person", VALUE: "width" })).toBe(240);
-        expect(block.objectValue({ OBJECT: "person", VALUE: "height" })).toBe(180);
-        expect(block.objectValue({ OBJECT: "person", VALUE: "x" })).toBe(-120);
-        expect(block.objectValue({ OBJECT: "person", VALUE: "y" })).toBe(90);
+        expect(block.objectValue({ OBJECT: "person", NUMBER: 1, VALUE: "width" })).toBe(240);
+        expect(block.objectValue({ OBJECT: "person", NUMBER: 1, VALUE: "height" })).toBe(180);
+        expect(block.objectValue({ OBJECT: "person", NUMBER: 1, VALUE: "x" })).toBe(-120);
+        expect(block.objectValue({ OBJECT: "person", NUMBER: 1, VALUE: "y" })).toBe(90);
     });
 
     test("other spellings of a label match the menu value", () => {

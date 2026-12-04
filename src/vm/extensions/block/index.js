@@ -372,44 +372,6 @@ class ExtensionBlocks {
             showStatusButton: false,
             blocks: [
                 {
-                    opcode: 'whenObjectFound',
-                    blockType: BlockType.HAT,
-                    text: formatMessage({
-                        id: 'mediapipe.whenObjectFound',
-                        default: '[OBJECT] がみつかったとき',
-                        description: 'runs when the chosen kind of thing comes into view'
-                    }),
-                    arguments: {
-                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
-                    }
-                },
-                {
-                    opcode: 'isObjectFound',
-                    blockType: BlockType.BOOLEAN,
-                    text: formatMessage({
-                        id: 'mediapipe.isObjectFound',
-                        default: '[OBJECT] がみつかった',
-                        description: 'whether the chosen kind of thing is in view'
-                    }),
-                    arguments: {
-                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
-                    }
-                },
-                {
-                    opcode: 'objectValue',
-                    blockType: BlockType.REPORTER,
-                    text: formatMessage({
-                        id: 'mediapipe.objectValue',
-                        default: '[OBJECT] の [VALUE]',
-                        description: 'stage position or size of the chosen kind of thing'
-                    }),
-                    arguments: {
-                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'},
-                        VALUE: {type: ArgumentType.STRING, menu: 'objectValueMenu', defaultValue: 'x'}
-                    }
-                },
-                '---',
-                {
                     opcode: 'videoToggle',
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
@@ -472,6 +434,57 @@ class ExtensionBlocks {
                     }),
                     arguments: {
                         MODE: {type: ArgumentType.STRING, menu: 'showHideMenu', defaultValue: 'show'}
+                    }
+                },
+                '---',
+                {
+                    opcode: 'whenObjectFound',
+                    blockType: BlockType.HAT,
+                    text: formatMessage({
+                        id: 'mediapipe.whenObjectFound',
+                        default: '[OBJECT] がみつかったとき',
+                        description: 'runs when the chosen kind of thing comes into view'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
+                    }
+                },
+                {
+                    opcode: 'isObjectFound',
+                    blockType: BlockType.BOOLEAN,
+                    text: formatMessage({
+                        id: 'mediapipe.isObjectFound',
+                        default: '[OBJECT] がみつかった',
+                        description: 'whether the chosen kind of thing is in view'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
+                    }
+                },
+                {
+                    opcode: 'objectCount',
+                    blockType: BlockType.REPORTER,
+                    text: formatMessage({
+                        id: 'mediapipe.objectCount',
+                        default: '[OBJECT] の数',
+                        description: 'how many of the chosen kind of thing are in view'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
+                    }
+                },
+                {
+                    opcode: 'objectValue',
+                    blockType: BlockType.REPORTER,
+                    text: formatMessage({
+                        id: 'mediapipe.objectValue',
+                        default: '[OBJECT] [NUMBER] の [VALUE]',
+                        description: 'stage position or size of the n-th of the chosen kind of thing'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'},
+                        NUMBER: {type: ArgumentType.NUMBER, defaultValue: 1},
+                        VALUE: {type: ArgumentType.STRING, menu: 'objectValueMenu', defaultValue: 'x'}
                     }
                 },
                 '---',
@@ -976,14 +989,18 @@ class ExtensionBlocks {
     }
 
     /**
-     * The detected thing of a kind. When several are in view, the one the
-     * detector is most certain about.
+     * The detected things of a kind, numbered from the left of the stage to
+     * the right (like hands, faces and people) so that the numbers do not
+     * swap from frame to frame.
      * @param {*} label - value of the object menu.
-     * @returns {?object} - the object detection, or null when there is none.
+     * @returns {Array} - the object detections of that kind.
      */
-    _objectFor (label) {
+    _objectsFor (label) {
         const key = normalizeLabel(Cast.toString(label));
-        return this._detections.object.find(object => object.label === key) || null;
+        const mirror = this._isMirrored();
+        return this._detections.object
+            .filter(object => object.label === key)
+            .sort((a, b) => toStageX(a.x, mirror) - toStageX(b.x, mirror));
     }
 
     /**
@@ -1088,11 +1105,16 @@ class ExtensionBlocks {
     }
 
     isObjectFound (args) {
-        return Boolean(this._objectFor(args.OBJECT));
+        return this._objectsFor(args.OBJECT).length > 0;
+    }
+
+    objectCount (args) {
+        return this._objectsFor(args.OBJECT).length;
     }
 
     objectValue (args) {
-        const object = this._objectFor(args.OBJECT);
+        const index = Math.floor(Cast.toNumber(args.NUMBER)) - 1;
+        const object = this._objectsFor(args.OBJECT)[index];
         if (!object) return '';
         switch (Cast.toString(args.VALUE)) {
         case 'y': return round1(toStageY(object.y));

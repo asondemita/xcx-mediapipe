@@ -1275,7 +1275,8 @@ var en = {
 	"mediapipe.kind.object": "things",
 	"mediapipe.whenObjectFound": "when [OBJECT] is found",
 	"mediapipe.isObjectFound": "[OBJECT] is found ?",
-	"mediapipe.objectValue": "[OBJECT] [VALUE]",
+	"mediapipe.objectCount": "number of [OBJECT]",
+	"mediapipe.objectValue": "[OBJECT] [NUMBER] [VALUE]",
 	"mediapipe.objectValue.width": "width",
 	"mediapipe.objectValue.height": "height",
 	"mediapipe.object.dog": "dog",
@@ -1439,7 +1440,8 @@ var ja = {
 	"mediapipe.kind.object": "もの",
 	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
 	"mediapipe.isObjectFound": "[OBJECT] がみつかった",
-	"mediapipe.objectValue": "[OBJECT] の [VALUE]",
+	"mediapipe.objectCount": "[OBJECT] の数",
+	"mediapipe.objectValue": "[OBJECT] [NUMBER] の [VALUE]",
 	"mediapipe.objectValue.width": "幅",
 	"mediapipe.objectValue.height": "高さ",
 	"mediapipe.object.dog": "犬",
@@ -1606,7 +1608,8 @@ var translations = {
 	"mediapipe.kind.object": "もの",
 	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
 	"mediapipe.isObjectFound": "[OBJECT] がみつかった",
-	"mediapipe.objectValue": "[OBJECT] の [VALUE]",
+	"mediapipe.objectCount": "[OBJECT] のかず",
+	"mediapipe.objectValue": "[OBJECT] [NUMBER] の [VALUE]",
 	"mediapipe.objectValue.width": "はば",
 	"mediapipe.objectValue.height": "たかさ",
 	"mediapipe.object.dog": "いぬ",
@@ -2161,56 +2164,6 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         menuIconURI: img,
         showStatusButton: false,
         blocks: [{
-          opcode: 'whenObjectFound',
-          blockType: BlockType.HAT,
-          text: formatMessage({
-            id: 'mediapipe.whenObjectFound',
-            default: '[OBJECT] がみつかったとき',
-            description: 'runs when the chosen kind of thing comes into view'
-          }),
-          arguments: {
-            OBJECT: {
-              type: ArgumentType.STRING,
-              menu: 'objectMenu',
-              defaultValue: 'dog'
-            }
-          }
-        }, {
-          opcode: 'isObjectFound',
-          blockType: BlockType.BOOLEAN,
-          text: formatMessage({
-            id: 'mediapipe.isObjectFound',
-            default: '[OBJECT] がみつかった',
-            description: 'whether the chosen kind of thing is in view'
-          }),
-          arguments: {
-            OBJECT: {
-              type: ArgumentType.STRING,
-              menu: 'objectMenu',
-              defaultValue: 'dog'
-            }
-          }
-        }, {
-          opcode: 'objectValue',
-          blockType: BlockType.REPORTER,
-          text: formatMessage({
-            id: 'mediapipe.objectValue',
-            default: '[OBJECT] の [VALUE]',
-            description: 'stage position or size of the chosen kind of thing'
-          }),
-          arguments: {
-            OBJECT: {
-              type: ArgumentType.STRING,
-              menu: 'objectMenu',
-              defaultValue: 'dog'
-            },
-            VALUE: {
-              type: ArgumentType.STRING,
-              menu: 'objectValueMenu',
-              defaultValue: 'x'
-            }
-          }
-        }, '---', {
           opcode: 'videoToggle',
           blockType: BlockType.COMMAND,
           text: formatMessage({
@@ -2282,6 +2235,75 @@ var ExtensionBlocks = /*#__PURE__*/function () {
               type: ArgumentType.STRING,
               menu: 'showHideMenu',
               defaultValue: 'show'
+            }
+          }
+        }, '---', {
+          opcode: 'whenObjectFound',
+          blockType: BlockType.HAT,
+          text: formatMessage({
+            id: 'mediapipe.whenObjectFound',
+            default: '[OBJECT] がみつかったとき',
+            description: 'runs when the chosen kind of thing comes into view'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            }
+          }
+        }, {
+          opcode: 'isObjectFound',
+          blockType: BlockType.BOOLEAN,
+          text: formatMessage({
+            id: 'mediapipe.isObjectFound',
+            default: '[OBJECT] がみつかった',
+            description: 'whether the chosen kind of thing is in view'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            }
+          }
+        }, {
+          opcode: 'objectCount',
+          blockType: BlockType.REPORTER,
+          text: formatMessage({
+            id: 'mediapipe.objectCount',
+            default: '[OBJECT] の数',
+            description: 'how many of the chosen kind of thing are in view'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            }
+          }
+        }, {
+          opcode: 'objectValue',
+          blockType: BlockType.REPORTER,
+          text: formatMessage({
+            id: 'mediapipe.objectValue',
+            default: '[OBJECT] [NUMBER] の [VALUE]',
+            description: 'stage position or size of the n-th of the chosen kind of thing'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            },
+            NUMBER: {
+              type: ArgumentType.NUMBER,
+              defaultValue: 1
+            },
+            VALUE: {
+              type: ArgumentType.STRING,
+              menu: 'objectValueMenu',
+              defaultValue: 'x'
             }
           }
         }, '---', {
@@ -2969,18 +2991,22 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     }
 
     /**
-     * The detected thing of a kind. When several are in view, the one the
-     * detector is most certain about.
+     * The detected things of a kind, numbered from the left of the stage to
+     * the right (like hands, faces and people) so that the numbers do not
+     * swap from frame to frame.
      * @param {*} label - value of the object menu.
-     * @returns {?object} - the object detection, or null when there is none.
+     * @returns {Array} - the object detections of that kind.
      */
   }, {
-    key: "_objectFor",
-    value: function _objectFor(label) {
+    key: "_objectsFor",
+    value: function _objectsFor(label) {
       var key = normalizeLabel(Cast.toString(label));
-      return this._detections.object.find(function (object) {
+      var mirror = this._isMirrored();
+      return this._detections.object.filter(function (object) {
         return object.label === key;
-      }) || null;
+      }).sort(function (a, b) {
+        return toStageX(a.x, mirror) - toStageX(b.x, mirror);
+      });
     }
 
     /**
@@ -3115,12 +3141,18 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "isObjectFound",
     value: function isObjectFound(args) {
-      return Boolean(this._objectFor(args.OBJECT));
+      return this._objectsFor(args.OBJECT).length > 0;
+    }
+  }, {
+    key: "objectCount",
+    value: function objectCount(args) {
+      return this._objectsFor(args.OBJECT).length;
     }
   }, {
     key: "objectValue",
     value: function objectValue(args) {
-      var object = this._objectFor(args.OBJECT);
+      var index = Math.floor(Cast.toNumber(args.NUMBER)) - 1;
+      var object = this._objectsFor(args.OBJECT)[index];
       if (!object) return '';
       switch (Cast.toString(args.VALUE)) {
         case 'y':
