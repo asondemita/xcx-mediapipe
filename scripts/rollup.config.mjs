@@ -28,11 +28,28 @@ const entryFile = path.resolve(entrySrcDir, 'index.jsx');
 const outputDir = path.resolve(process.cwd(), './dist');
 const moduleFile = path.resolve(outputDir, `${EXTENSION_ID}.mjs`);
 
+/**
+ * Embed SVG files as base64 data URIs.
+ * @rollup/plugin-image embeds SVG as a compact URI containing spaces and
+ * quotes. That works as an <img> source, but the block palette draws the
+ * category icon as an unquoted CSS `url(...)`, where such a URI is invalid
+ * and nothing is shown. Base64 is safe in every place the icons are used.
+ */
+const svgBase64 = () => ({
+    name: 'svg-base64',
+    load (id) {
+        if (!id.endsWith('.svg')) return null;
+        const base64 = fs.readFileSync(id).toString('base64');
+        return `export default ${JSON.stringify(`data:image/svg+xml;base64,${base64}`)};`;
+    }
+});
+
 const rollupOptions = {
     input: [entryFile, blockFile],
     context: `window`,
     plugins: [
         multi(),
+        svgBase64(),
         importImage(),
         commonjs(),
         nodePolifills(),

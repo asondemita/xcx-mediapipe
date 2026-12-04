@@ -1,6 +1,6 @@
-var img$3 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 372' width='600' height='372'%3e%3cdefs%3e%3clinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3e%3cstop offset='0' stop-color='%2326a69a'/%3e%3cstop offset='1' stop-color='%2300695c'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect width='600' height='372' fill='url(%23g)'/%3e%3cg transform='translate(156 42) scale(3.6)'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='%23ffca28' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='white'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/g%3e%3crect x='252' y='42' width='96' height='56' rx='12' fill='%23ffca28'/%3e%3cpath d='M278 86L291 54L304 86M283.5 74H298.5M321 54V86' fill='none' stroke='%2300695c' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e";
+var iconURL = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzcyIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjM3MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjZhNjlhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA2OTVjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSIzNzIiIGZpbGw9InVybCgjZykiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTYgNDIpIHNjYWxlKDMuNikiPjxwYXRoIGQ9Ik05IDIyVjlIMjJNNTggOUg3MVYyMk03MSA1OFY3MUg1OE0yMiA3MUg5VjU4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmNhMjgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAgNDIpIHNjYWxlKDAuOTIpIHRyYW5zbGF0ZSgtNDAgLTQyKSIgZmlsbD0iI2ZmZmZmZiI+PHBhdGggZD0iTTI0IDM4TDI2IDE5TDM5IDMwWiIvPjxwYXRoIGQ9Ik01NiAzOEw1NCAxOUw0MSAzMFoiLz48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMSA0NWExOSAxNiAwIDEgMCAzOCAwYTE5IDE2IDAgMSAwLTM4IDBaTTMwIDQzYTIuOCAzLjIgMCAxIDAgNS42IDBhMi44IDMuMiAwIDEgMC01LjYgMFpNNDQuNCA0M2EyLjggMy4yIDAgMSAwIDUuNiAwYTIuOCAzLjIgMCAxIDAtNS42IDBaTTM3LjYgNTAuMkw0Mi40IDUwLjJMNDAgNTNaIi8+PC9nPjwvZz48cmVjdCB4PSIyNTIiIHk9IjQyIiB3aWR0aD0iOTYiIGhlaWdodD0iNTYiIHJ4PSIxMiIgZmlsbD0iI2ZmY2EyOCIvPjxwYXRoIGQ9Ik0yNzggODZMMjkxIDU0TDMwNCA4Nk0yODMuNSA3NEgyOTguNU0zMjEgNTRWODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNjk1YyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K";
 
-var img$2 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='%23ff8f00' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='%2300796b'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/svg%3e";
+var insetIconURL = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj48cGF0aCBkPSJNOSAyMlY5SDIyTTU4IDlINzFWMjJNNzEgNThWNzFINThNMjIgNzFIOVY1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDQyKSBzY2FsZSgwLjkyKSB0cmFuc2xhdGUoLTQwIC00MikiIGZpbGw9IiMwMDc5NmIiPjxwYXRoIGQ9Ik0yNCAzOEwyNiAxOUwzOSAzMFoiLz48cGF0aCBkPSJNNTYgMzhMNTQgMTlMNDEgMzBaIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMjEgNDVhMTkgMTYgMCAxIDAgMzggMGExOSAxNiAwIDEgMC0zOCAwWk0zMCA0M2EyLjggMy4yIDAgMSAwIDUuNiAwYTIuOCAzLjIgMCAxIDAtNS42IDBaTTQ0LjQgNDNhMi44IDMuMiAwIDEgMCA1LjYgMGEyLjggMy4yIDAgMSAwLTUuNiAwWk0zNy42IDUwLjJMNDIuNCA1MC4yTDQwIDUzWiIvPjwvZz48L3N2Zz4K";
 
 var en$2 = {
 	"mediapipe.entry.name": "MediaPipe",
@@ -47,8 +47,8 @@ var entry = {
   extensionId: 'mediapipe',
   extensionURL: 'https://asondemita.github.io/xcx-mediapipe/dist/mediapipe.mjs',
   collaborator: 'asondemita',
-  iconURL: img$3,
-  insetIconURL: img$2,
+  iconURL: iconURL,
+  insetIconURL: insetIconURL,
   get description() {
     return "".concat(formatMessage$1({
       defaultMessage: 'カメラで手・顔・体の動きを見つけます。',
@@ -1695,9 +1695,9 @@ var translations = {
 }
 };
 
-var img$1 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='white'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/svg%3e";
+var blockIcon = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj48cGF0aCBkPSJNOSAyMlY5SDIyTTU4IDlINzFWMjJNNzEgNThWNzFINThNMjIgNzFIOVY1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDQyKSBzY2FsZSgwLjkyKSB0cmFuc2xhdGUoLTQwIC00MikiIGZpbGw9IiNmZmZmZmYiPjxwYXRoIGQ9Ik0yNCAzOEwyNiAxOUwzOSAzMFoiLz48cGF0aCBkPSJNNTYgMzhMNTQgMTlMNDEgMzBaIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMjEgNDVhMTkgMTYgMCAxIDAgMzggMGExOSAxNiAwIDEgMC0zOCAwWk0zMCA0M2EyLjggMy4yIDAgMSAwIDUuNiAwYTIuOCAzLjIgMCAxIDAtNS42IDBaTTQ0LjQgNDNhMi44IDMuMiAwIDEgMCA1LjYgMGEyLjggMy4yIDAgMSAwLTUuNiAwWk0zNy42IDUwLjJMNDIuNCA1MC4yTDQwIDUzWiIvPjwvZz48L3N2Zz4K";
 
-var img = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='%23ff8f00' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='%2300796b'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/svg%3e";
+var menuIcon = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCA4MCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIj48cGF0aCBkPSJNOSAyMlY5SDIyTTU4IDlINzFWMjJNNzEgNThWNzFINThNMjIgNzFIOVY1OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ZjAwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDQyKSBzY2FsZSgwLjkyKSB0cmFuc2xhdGUoLTQwIC00MikiIGZpbGw9IiMwMDc5NmIiPjxwYXRoIGQ9Ik0yNCAzOEwyNiAxOUwzOSAzMFoiLz48cGF0aCBkPSJNNTYgMzhMNTQgMTlMNDEgMzBaIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMjEgNDVhMTkgMTYgMCAxIDAgMzggMGExOSAxNiAwIDEgMC0zOCAwWk0zMCA0M2EyLjggMy4yIDAgMSAwIDUuNiAwYTIuOCAzLjIgMCAxIDAtNS42IDBaTTQ0LjQgNDNhMi44IDMuMiAwIDEgMCA1LjYgMGEyLjggMy4yIDAgMSAwLTUuNiAwWk0zNy42IDUwLjJMNDIuNCA1MC4yTDQwIDUzWiIvPjwvZz48L3N2Zz4K";
 
 /**
  * Formatter which is used for translation.
@@ -2160,8 +2160,8 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         id: ExtensionBlocks.EXTENSION_ID,
         name: ExtensionBlocks.EXTENSION_NAME,
         extensionURL: ExtensionBlocks.extensionURL,
-        blockIconURI: img$1,
-        menuIconURI: img,
+        blockIconURI: blockIcon,
+        menuIconURI: menuIcon,
         showStatusButton: false,
         blocks: [{
           opcode: 'videoToggle',
