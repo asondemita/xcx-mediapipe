@@ -1,6 +1,6 @@
 {
   "name": "xcx-mediapipe",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "MediaPipe extension for Xcratch",
   "extensionId": "mediapipe",
   "scripts": {
