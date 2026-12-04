@@ -19,7 +19,7 @@ var translations$1 = {
 }
 };
 
-var version$1 = "0.4.0";
+var version$1 = "0.5.0";
 
 /**
  * This is an extension for Xcratch.
@@ -1272,11 +1272,11 @@ var en = {
 	"mediapipe.expression.eyeBlinkRight": "right eye closed",
 	"mediapipe.expression.eyeBlinkLeft": "left eye closed",
 	"mediapipe.expression.browUp": "eyebrows up",
-	"mediapipe.kind.object": "things",
-	"mediapipe.whenObjectFound": "when [OBJECT] is found",
-	"mediapipe.isObjectFound": "[OBJECT] is found ?",
-	"mediapipe.objectCount": "number of [OBJECT]",
-	"mediapipe.objectValue": "[OBJECT] [NUMBER] [VALUE]",
+	"mediapipe.kind.object": "objects",
+	"mediapipe.whenObjectFound": "when object [OBJECT] is found",
+	"mediapipe.isObjectFound": "object [OBJECT] is found ?",
+	"mediapipe.objectCount": "number of object [OBJECT]",
+	"mediapipe.objectValue": "object [OBJECT] number [NUMBER] [VALUE]",
 	"mediapipe.objectValue.width": "width",
 	"mediapipe.objectValue.height": "height",
 	"mediapipe.object.dog": "dog",
@@ -1437,11 +1437,11 @@ var ja = {
 	"mediapipe.expression.eyeBlinkRight": "右目を閉じる",
 	"mediapipe.expression.eyeBlinkLeft": "左目を閉じる",
 	"mediapipe.expression.browUp": "まゆを上げる",
-	"mediapipe.kind.object": "もの",
-	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
-	"mediapipe.isObjectFound": "[OBJECT] がみつかった",
-	"mediapipe.objectCount": "[OBJECT] の数",
-	"mediapipe.objectValue": "[OBJECT] [NUMBER] の [VALUE]",
+	"mediapipe.kind.object": "物",
+	"mediapipe.whenObjectFound": "物の [OBJECT] がみつかったとき",
+	"mediapipe.isObjectFound": "物の [OBJECT] がみつかった",
+	"mediapipe.objectCount": "物の [OBJECT] の数",
+	"mediapipe.objectValue": "物の [OBJECT] の [NUMBER] 番目の [VALUE]",
 	"mediapipe.objectValue.width": "幅",
 	"mediapipe.objectValue.height": "高さ",
 	"mediapipe.object.dog": "犬",
@@ -1606,10 +1606,10 @@ var translations = {
 	"mediapipe.expression.eyeBlinkLeft": "ひだりめをとじる",
 	"mediapipe.expression.browUp": "まゆをあげる",
 	"mediapipe.kind.object": "もの",
-	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
-	"mediapipe.isObjectFound": "[OBJECT] がみつかった",
-	"mediapipe.objectCount": "[OBJECT] のかず",
-	"mediapipe.objectValue": "[OBJECT] [NUMBER] の [VALUE]",
+	"mediapipe.whenObjectFound": "ものの [OBJECT] がみつかったとき",
+	"mediapipe.isObjectFound": "ものの [OBJECT] がみつかった",
+	"mediapipe.objectCount": "ものの [OBJECT] のかず",
+	"mediapipe.objectValue": "ものの [OBJECT] の [NUMBER] ばんめの [VALUE]",
 	"mediapipe.objectValue.width": "はば",
 	"mediapipe.objectValue.height": "たかさ",
 	"mediapipe.object.dog": "いぬ",
@@ -2242,7 +2242,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.HAT,
           text: formatMessage({
             id: 'mediapipe.whenObjectFound',
-            default: '[OBJECT] がみつかったとき',
+            default: '物の [OBJECT] がみつかったとき',
             description: 'runs when the chosen kind of thing comes into view'
           }),
           arguments: {
@@ -2257,7 +2257,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.BOOLEAN,
           text: formatMessage({
             id: 'mediapipe.isObjectFound',
-            default: '[OBJECT] がみつかった',
+            default: '物の [OBJECT] がみつかった',
             description: 'whether the chosen kind of thing is in view'
           }),
           arguments: {
@@ -2272,7 +2272,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.objectCount',
-            default: '[OBJECT] の数',
+            default: '物の [OBJECT] の数',
             description: 'how many of the chosen kind of thing are in view'
           }),
           arguments: {
@@ -2287,7 +2287,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.objectValue',
-            default: '[OBJECT] [NUMBER] の [VALUE]',
+            default: '物の [OBJECT] の [NUMBER] 番目の [VALUE]',
             description: 'stage position or size of the n-th of the chosen kind of thing'
           }),
           arguments: {
@@ -2583,7 +2583,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
       }, {
         value: 'object',
         id: 'mediapipe.kind.object',
-        default: 'もの'
+        default: '物'
       }]);
     }
   }, {
