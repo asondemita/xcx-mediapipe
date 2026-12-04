@@ -442,7 +442,7 @@ class ExtensionBlocks {
                     blockType: BlockType.HAT,
                     text: formatMessage({
                         id: 'mediapipe.whenObjectFound',
-                        default: '[OBJECT] がみつかったとき',
+                        default: '物の [OBJECT] がみつかったとき',
                         description: 'runs when the chosen kind of thing comes into view'
                     }),
                     arguments: {
@@ -454,7 +454,7 @@ class ExtensionBlocks {
                     blockType: BlockType.BOOLEAN,
                     text: formatMessage({
                         id: 'mediapipe.isObjectFound',
-                        default: '[OBJECT] がみつかった',
+                        default: '物の [OBJECT] がみつかった',
                         description: 'whether the chosen kind of thing is in view'
                     }),
                     arguments: {
@@ -466,7 +466,7 @@ class ExtensionBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'mediapipe.objectCount',
-                        default: '[OBJECT] の数',
+                        default: '物の [OBJECT] の数',
                         description: 'how many of the chosen kind of thing are in view'
                     }),
                     arguments: {
@@ -478,7 +478,7 @@ class ExtensionBlocks {
                     blockType: BlockType.REPORTER,
                     text: formatMessage({
                         id: 'mediapipe.objectValue',
-                        default: '[OBJECT] [NUMBER] の [VALUE]',
+                        default: '物の [OBJECT] の [NUMBER] 番目の [VALUE]',
                         description: 'stage position or size of the n-th of the chosen kind of thing'
                     }),
                     arguments: {
@@ -667,7 +667,7 @@ class ExtensionBlocks {
             {value: 'hand', id: 'mediapipe.kind.hand', default: '手'},
             {value: 'face', id: 'mediapipe.kind.face', default: '顔'},
             {value: 'pose', id: 'mediapipe.kind.pose', default: '体'},
-            {value: 'object', id: 'mediapipe.kind.object', default: 'もの'}
+            {value: 'object', id: 'mediapipe.kind.object', default: '物'}
         ]);
     }
 
