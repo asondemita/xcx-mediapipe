@@ -2,6 +2,11 @@
   "extensionId": "mediapipe",
   "versions": [
     {
+      "version": "0.4.0",
+      "buildDate": "2026-12-04T08:40:59.613Z",
+      "module": "0.4.0/mediapipe.mjs"
+    },
+    {
       "version": "0.3.0",
       "buildDate": "2026-12-04T02:46:48.624Z",
       "module": "0.3.0/mediapipe.mjs"
@@ -17,5 +22,5 @@
       "module": "0.1.0/mediapipe.mjs"
     }
   ],
-  "latest": "0.3.0"
+  "latest": "0.4.0"
 }
