@@ -372,6 +372,44 @@ class ExtensionBlocks {
             showStatusButton: false,
             blocks: [
                 {
+                    opcode: 'whenObjectFound',
+                    blockType: BlockType.HAT,
+                    text: formatMessage({
+                        id: 'mediapipe.whenObjectFound',
+                        default: '[OBJECT] がみつかったとき',
+                        description: 'runs when the chosen kind of thing comes into view'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
+                    }
+                },
+                {
+                    opcode: 'isObjectFound',
+                    blockType: BlockType.BOOLEAN,
+                    text: formatMessage({
+                        id: 'mediapipe.isObjectFound',
+                        default: '[OBJECT] がみつかった',
+                        description: 'whether the chosen kind of thing is in view'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
+                    }
+                },
+                {
+                    opcode: 'objectValue',
+                    blockType: BlockType.REPORTER,
+                    text: formatMessage({
+                        id: 'mediapipe.objectValue',
+                        default: '[OBJECT] の [VALUE]',
+                        description: 'stage position or size of the chosen kind of thing'
+                    }),
+                    arguments: {
+                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'},
+                        VALUE: {type: ArgumentType.STRING, menu: 'objectValueMenu', defaultValue: 'x'}
+                    }
+                },
+                '---',
+                {
                     opcode: 'videoToggle',
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
@@ -568,32 +606,6 @@ class ExtensionBlocks {
                         PERSON: {type: ArgumentType.NUMBER, defaultValue: 1},
                         PART: {type: ArgumentType.STRING, menu: 'posePartMenu', defaultValue: '0'},
                         AXIS: {type: ArgumentType.STRING, menu: 'axisMenu', defaultValue: 'x'}
-                    }
-                },
-                '---',
-                {
-                    opcode: 'whenObjectFound',
-                    blockType: BlockType.HAT,
-                    text: formatMessage({
-                        id: 'mediapipe.whenObjectFound',
-                        default: '[OBJECT] がみつかったとき',
-                        description: 'runs when the chosen kind of thing comes into view'
-                    }),
-                    arguments: {
-                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'}
-                    }
-                },
-                {
-                    opcode: 'objectValue',
-                    blockType: BlockType.REPORTER,
-                    text: formatMessage({
-                        id: 'mediapipe.objectValue',
-                        default: '[OBJECT] の [VALUE]',
-                        description: 'stage position or size of the chosen kind of thing'
-                    }),
-                    arguments: {
-                        OBJECT: {type: ArgumentType.STRING, menu: 'objectMenu', defaultValue: 'dog'},
-                        VALUE: {type: ArgumentType.STRING, menu: 'objectValueMenu', defaultValue: 'x'}
                     }
                 }
             ],
@@ -1072,6 +1084,10 @@ class ExtensionBlocks {
     // ---- Blocks: things ----
 
     whenObjectFound (args) {
+        return this.isObjectFound(args);
+    }
+
+    isObjectFound (args) {
         return Boolean(this._objectFor(args.OBJECT));
     }
 

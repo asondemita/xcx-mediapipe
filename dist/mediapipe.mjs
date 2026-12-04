@@ -1,6 +1,6 @@
-var img$3 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 372' width='600' height='372'%3e%3cdefs%3e%3clinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3e%3cstop offset='0' stop-color='%2326a69a'/%3e%3cstop offset='1' stop-color='%2300695c'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect width='600' height='372' fill='url(%23g)'/%3e%3cg transform='translate(148 30) scale(3.9)'%3e%3cpath d='M40 68L28 58L20 48L15 40M40 68L32 40L30 26L29 16M40 68L40 37L40 22L40 11M40 68L48 40L50 27L51 18M40 68L55 46L59 36L61 28M32 40L40 37L48 40L55 46' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3e%3ccircle cx='40' cy='68' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='28' cy='58' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='20' cy='48' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='15' cy='40' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='32' cy='40' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='30' cy='26' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='29' cy='16' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='40' cy='37' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='40' cy='22' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='40' cy='11' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='48' cy='40' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='50' cy='27' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='51' cy='18' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='55' cy='46' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='59' cy='36' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3ccircle cx='61' cy='28' r='3' fill='%23ffab40' stroke='white' stroke-width='1.56'/%3e%3c/g%3e%3c/svg%3e";
+var img$3 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 372' width='600' height='372'%3e%3cdefs%3e%3clinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3e%3cstop offset='0' stop-color='%2326a69a'/%3e%3cstop offset='1' stop-color='%2300695c'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect width='600' height='372' fill='url(%23g)'/%3e%3cg transform='translate(156 42) scale(3.6)'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='%23ffca28' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='white'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/g%3e%3crect x='252' y='42' width='96' height='56' rx='12' fill='%23ffca28'/%3e%3cpath d='M278 86L291 54L304 86M283.5 74H298.5M321 54V86' fill='none' stroke='%2300695c' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e";
 
-var img$2 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M40 68L28 58L20 48L15 40M40 68L32 40L30 26L29 16M40 68L40 37L40 22L40 11M40 68L48 40L50 27L51 18M40 68L55 46L59 36L61 28M32 40L40 37L48 40L55 46' fill='none' stroke='%2300897b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3e%3ccircle cx='40' cy='68' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='28' cy='58' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='20' cy='48' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='15' cy='40' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='32' cy='40' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='30' cy='26' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='29' cy='16' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='37' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='22' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='11' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='48' cy='40' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='50' cy='27' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='51' cy='18' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='55' cy='46' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='59' cy='36' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='61' cy='28' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3c/svg%3e";
+var img$2 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='%23ff8f00' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='%2300796b'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/svg%3e";
 
 var en$2 = {
 	"mediapipe.entry.name": "MediaPipe",
@@ -1274,6 +1274,7 @@ var en = {
 	"mediapipe.expression.browUp": "eyebrows up",
 	"mediapipe.kind.object": "things",
 	"mediapipe.whenObjectFound": "when [OBJECT] is found",
+	"mediapipe.isObjectFound": "[OBJECT] is found ?",
 	"mediapipe.objectValue": "[OBJECT] [VALUE]",
 	"mediapipe.objectValue.width": "width",
 	"mediapipe.objectValue.height": "height",
@@ -1437,6 +1438,7 @@ var ja = {
 	"mediapipe.expression.browUp": "まゆを上げる",
 	"mediapipe.kind.object": "もの",
 	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
+	"mediapipe.isObjectFound": "[OBJECT] がみつかった",
 	"mediapipe.objectValue": "[OBJECT] の [VALUE]",
 	"mediapipe.objectValue.width": "幅",
 	"mediapipe.objectValue.height": "高さ",
@@ -1603,6 +1605,7 @@ var translations = {
 	"mediapipe.expression.browUp": "まゆをあげる",
 	"mediapipe.kind.object": "もの",
 	"mediapipe.whenObjectFound": "[OBJECT] がみつかったとき",
+	"mediapipe.isObjectFound": "[OBJECT] がみつかった",
 	"mediapipe.objectValue": "[OBJECT] の [VALUE]",
 	"mediapipe.objectValue.width": "はば",
 	"mediapipe.objectValue.height": "たかさ",
@@ -1689,9 +1692,9 @@ var translations = {
 }
 };
 
-var img$1 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M40 68L28 58L20 48L15 40M40 68L32 40L30 26L29 16M40 68L40 37L40 22L40 11M40 68L48 40L50 27L51 18M40 68L55 46L59 36L61 28M32 40L40 37L48 40L55 46' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3e%3ccircle cx='40' cy='68' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='28' cy='58' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='20' cy='48' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='15' cy='40' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='32' cy='40' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='30' cy='26' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='29' cy='16' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='37' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='22' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='11' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='48' cy='40' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='50' cy='27' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='51' cy='18' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='55' cy='46' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='59' cy='36' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3ccircle cx='61' cy='28' r='3.2' fill='%2300897b' stroke='white' stroke-width='1.7999999999999998'/%3e%3c/svg%3e";
+var img$1 = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='white'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/svg%3e";
 
-var img = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M40 68L28 58L20 48L15 40M40 68L32 40L30 26L29 16M40 68L40 37L40 22L40 11M40 68L48 40L50 27L51 18M40 68L55 46L59 36L61 28M32 40L40 37L48 40L55 46' fill='none' stroke='%2300897b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3e%3ccircle cx='40' cy='68' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='28' cy='58' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='20' cy='48' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='15' cy='40' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='32' cy='40' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='30' cy='26' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='29' cy='16' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='37' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='22' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='40' cy='11' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='48' cy='40' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='50' cy='27' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='51' cy='18' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='55' cy='46' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='59' cy='36' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3ccircle cx='61' cy='28' r='3.2' fill='white' stroke='%2300897b' stroke-width='1.7999999999999998'/%3e%3c/svg%3e";
+var img = "data:image/svg+xml,%3c%3fxml version='1.0' encoding='UTF-8'%3f%3e%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3e%3cpath d='M9 22V9H22M58 9H71V22M71 58V71H58M22 71H9V58' fill='none' stroke='%23ff8f00' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3e%3cg transform='translate(40 42) scale(0.92) translate(-40 -42)' fill='%2300796b'%3e%3cpath d='M24 38L26 19L39 30Z'/%3e%3cpath d='M56 38L54 19L41 30Z'/%3e%3cpath fill-rule='evenodd' d='M21 45a19 16 0 1 0 38 0a19 16 0 1 0-38 0ZM30 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM44.4 43a2.8 3.2 0 1 0 5.6 0a2.8 3.2 0 1 0-5.6 0ZM37.6 50.2L42.4 50.2L40 53Z'/%3e%3c/g%3e%3c/svg%3e";
 
 /**
  * Formatter which is used for translation.
@@ -2158,6 +2161,56 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         menuIconURI: img,
         showStatusButton: false,
         blocks: [{
+          opcode: 'whenObjectFound',
+          blockType: BlockType.HAT,
+          text: formatMessage({
+            id: 'mediapipe.whenObjectFound',
+            default: '[OBJECT] がみつかったとき',
+            description: 'runs when the chosen kind of thing comes into view'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            }
+          }
+        }, {
+          opcode: 'isObjectFound',
+          blockType: BlockType.BOOLEAN,
+          text: formatMessage({
+            id: 'mediapipe.isObjectFound',
+            default: '[OBJECT] がみつかった',
+            description: 'whether the chosen kind of thing is in view'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            }
+          }
+        }, {
+          opcode: 'objectValue',
+          blockType: BlockType.REPORTER,
+          text: formatMessage({
+            id: 'mediapipe.objectValue',
+            default: '[OBJECT] の [VALUE]',
+            description: 'stage position or size of the chosen kind of thing'
+          }),
+          arguments: {
+            OBJECT: {
+              type: ArgumentType.STRING,
+              menu: 'objectMenu',
+              defaultValue: 'dog'
+            },
+            VALUE: {
+              type: ArgumentType.STRING,
+              menu: 'objectValueMenu',
+              defaultValue: 'x'
+            }
+          }
+        }, '---', {
           opcode: 'videoToggle',
           blockType: BlockType.COMMAND,
           text: formatMessage({
@@ -2394,41 +2447,6 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             AXIS: {
               type: ArgumentType.STRING,
               menu: 'axisMenu',
-              defaultValue: 'x'
-            }
-          }
-        }, '---', {
-          opcode: 'whenObjectFound',
-          blockType: BlockType.HAT,
-          text: formatMessage({
-            id: 'mediapipe.whenObjectFound',
-            default: '[OBJECT] がみつかったとき',
-            description: 'runs when the chosen kind of thing comes into view'
-          }),
-          arguments: {
-            OBJECT: {
-              type: ArgumentType.STRING,
-              menu: 'objectMenu',
-              defaultValue: 'dog'
-            }
-          }
-        }, {
-          opcode: 'objectValue',
-          blockType: BlockType.REPORTER,
-          text: formatMessage({
-            id: 'mediapipe.objectValue',
-            default: '[OBJECT] の [VALUE]',
-            description: 'stage position or size of the chosen kind of thing'
-          }),
-          arguments: {
-            OBJECT: {
-              type: ArgumentType.STRING,
-              menu: 'objectMenu',
-              defaultValue: 'dog'
-            },
-            VALUE: {
-              type: ArgumentType.STRING,
-              menu: 'objectValueMenu',
               defaultValue: 'x'
             }
           }
@@ -3092,6 +3110,11 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "whenObjectFound",
     value: function whenObjectFound(args) {
+      return this.isObjectFound(args);
+    }
+  }, {
+    key: "isObjectFound",
+    value: function isObjectFound(args) {
       return Boolean(this._objectFor(args.OBJECT));
     }
   }, {

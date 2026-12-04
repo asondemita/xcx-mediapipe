@@ -101,6 +101,7 @@ describe("blockClass", () => {
         expect(block.handGesture({ HAND: "1" })).toBe("");
         expect(block.isHandGesture({ HAND: "1", GESTURE: "Open_Palm" })).toBe(false);
         expect(block.whenGesture({ GESTURE: "Open_Palm" })).toBe(false);
+        expect(block.isObjectFound({ OBJECT: "cat" })).toBe(false);
         expect(block.facePosition({ FACE: 1, PART: "1", AXIS: "x" })).toBe("");
         expect(block.faceExpression({ FACE: 1, EXPRESSION: "smile" })).toBe(0);
         expect(block.posePosition({ PERSON: 1, PART: "0", AXIS: "y" })).toBe("");
@@ -234,6 +235,8 @@ describe("blockClass", () => {
         ]), frame);
         expect(block.whenObjectFound({ OBJECT: "dog" })).toBe(true);
         expect(block.whenObjectFound({ OBJECT: "cat" })).toBe(false);
+        expect(block.isObjectFound({ OBJECT: "dog" })).toBe(true);
+        expect(block.isObjectFound({ OBJECT: "cat" })).toBe(false);
         expect(block.objectValue({ OBJECT: "dog", VALUE: "x" })).toBe(-120);
         expect(block.objectValue({ OBJECT: "dog", VALUE: "y" })).toBe(90);
         expect(block.objectValue({ OBJECT: "dog", VALUE: "width" })).toBe(120);
@@ -292,6 +295,7 @@ describe("blockClass", () => {
         ]), frame);
         block._setResult("object", { detections: [] }, frame);
         expect(block.whenObjectFound({ OBJECT: "dog" })).toBe(false);
+        expect(block.isObjectFound({ OBJECT: "dog" })).toBe(false);
         block._setResult("object", objectResult([
             { name: "dog", score: 0.8, box: [80, 60, 160, 120] }
         ]), undefined);
