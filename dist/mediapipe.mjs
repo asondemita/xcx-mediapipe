@@ -19,7 +19,7 @@ var translations$1 = {
 }
 };
 
-var version$1 = "0.5.2";
+var version$1 = "0.6.0";
 
 /**
  * This is an extension for Xcratch.
@@ -1202,16 +1202,13 @@ var en = {
 	"mediapipe.startDetection": "start detecting [KIND]",
 	"mediapipe.stopDetection": "stop detecting [KIND]",
 	"mediapipe.setLandmarksVisible": "[MODE] detected points",
-	"mediapipe.handCount": "number of hands",
-	"mediapipe.handPosition": "[HAND] [PART] [AXIS]",
-	"mediapipe.handGesture": "gesture of [HAND]",
-	"mediapipe.isHandGesture": "[HAND] is [GESTURE] ?",
+	"mediapipe.handPosition": "hand [PART] [AXIS]",
+	"mediapipe.handGesture": "hand gesture",
+	"mediapipe.isHandGesture": "hand is [GESTURE] ?",
 	"mediapipe.whenGesture": "when a hand becomes [GESTURE]",
-	"mediapipe.faceCount": "number of faces",
-	"mediapipe.facePosition": "face [FACE] [PART] [AXIS]",
-	"mediapipe.faceExpression": "face [FACE] strength of [EXPRESSION]",
-	"mediapipe.poseCount": "number of people",
-	"mediapipe.posePosition": "person [PERSON] [PART] [AXIS]",
+	"mediapipe.facePosition": "face [PART] [AXIS]",
+	"mediapipe.faceExpression": "face strength of [EXPRESSION]",
+	"mediapipe.posePosition": "person [PART] [AXIS]",
 	"mediapipe.videoState.on": "on",
 	"mediapipe.videoState.off": "off",
 	"mediapipe.videoState.onFlipped": "on flipped",
@@ -1222,10 +1219,6 @@ var en = {
 	"mediapipe.landmarks.hide": "hide",
 	"mediapipe.axis.x": "x",
 	"mediapipe.axis.y": "y",
-	"mediapipe.hand.first": "hand 1",
-	"mediapipe.hand.second": "hand 2",
-	"mediapipe.hand.right": "right hand",
-	"mediapipe.hand.left": "left hand",
 	"mediapipe.gesture.closedFist": "fist",
 	"mediapipe.gesture.victory": "victory",
 	"mediapipe.gesture.openPalm": "open palm",
@@ -1367,16 +1360,13 @@ var ja = {
 	"mediapipe.startDetection": "[KIND] の検出を始める",
 	"mediapipe.stopDetection": "[KIND] の検出を止める",
 	"mediapipe.setLandmarksVisible": "検出した点を [MODE]",
-	"mediapipe.handCount": "手の数",
-	"mediapipe.handPosition": "[HAND] の [PART] の [AXIS]",
-	"mediapipe.handGesture": "[HAND] のジェスチャー",
-	"mediapipe.isHandGesture": "[HAND] が [GESTURE]",
+	"mediapipe.handPosition": "手の [PART] の [AXIS]",
+	"mediapipe.handGesture": "手のジェスチャー",
+	"mediapipe.isHandGesture": "手が [GESTURE]",
 	"mediapipe.whenGesture": "手が [GESTURE] になったとき",
-	"mediapipe.faceCount": "顔の数",
-	"mediapipe.facePosition": "顔 [FACE] の [PART] の [AXIS]",
-	"mediapipe.faceExpression": "顔 [FACE] の [EXPRESSION] の強さ",
-	"mediapipe.poseCount": "人の数",
-	"mediapipe.posePosition": "人 [PERSON] の [PART] の [AXIS]",
+	"mediapipe.facePosition": "顔の [PART] の [AXIS]",
+	"mediapipe.faceExpression": "顔の [EXPRESSION] の強さ",
+	"mediapipe.posePosition": "人の [PART] の [AXIS]",
 	"mediapipe.videoState.on": "入",
 	"mediapipe.videoState.off": "切",
 	"mediapipe.videoState.onFlipped": "左右反転",
@@ -1387,10 +1377,6 @@ var ja = {
 	"mediapipe.landmarks.hide": "隠す",
 	"mediapipe.axis.x": "x座標",
 	"mediapipe.axis.y": "y座標",
-	"mediapipe.hand.first": "1番目の手",
-	"mediapipe.hand.second": "2番目の手",
-	"mediapipe.hand.right": "右手",
-	"mediapipe.hand.left": "左手",
 	"mediapipe.gesture.closedFist": "グー",
 	"mediapipe.gesture.victory": "チョキ",
 	"mediapipe.gesture.openPalm": "パー",
@@ -1535,16 +1521,13 @@ var translations = {
 	"mediapipe.startDetection": "[KIND] をみつけはじめる",
 	"mediapipe.stopDetection": "[KIND] をみつけるのをやめる",
 	"mediapipe.setLandmarksVisible": "みつけたてんを [MODE]",
-	"mediapipe.handCount": "てのかず",
-	"mediapipe.handPosition": "[HAND] の [PART] の [AXIS]",
-	"mediapipe.handGesture": "[HAND] のジェスチャー",
-	"mediapipe.isHandGesture": "[HAND] が [GESTURE]",
+	"mediapipe.handPosition": "ての [PART] の [AXIS]",
+	"mediapipe.handGesture": "てのジェスチャー",
+	"mediapipe.isHandGesture": "てが [GESTURE]",
 	"mediapipe.whenGesture": "てが [GESTURE] になったとき",
-	"mediapipe.faceCount": "かおのかず",
-	"mediapipe.facePosition": "かお [FACE] の [PART] の [AXIS]",
-	"mediapipe.faceExpression": "かお [FACE] の [EXPRESSION] のつよさ",
-	"mediapipe.poseCount": "ひとのかず",
-	"mediapipe.posePosition": "ひと [PERSON] の [PART] の [AXIS]",
+	"mediapipe.facePosition": "かおの [PART] の [AXIS]",
+	"mediapipe.faceExpression": "かおの [EXPRESSION] のつよさ",
+	"mediapipe.posePosition": "ひとの [PART] の [AXIS]",
 	"mediapipe.videoState.on": "いり",
 	"mediapipe.videoState.off": "きり",
 	"mediapipe.videoState.onFlipped": "さゆうはんてん",
@@ -1555,10 +1538,6 @@ var translations = {
 	"mediapipe.landmarks.hide": "かくす",
 	"mediapipe.axis.x": "xざひょう",
 	"mediapipe.axis.y": "yざひょう",
-	"mediapipe.hand.first": "1ばんめのて",
-	"mediapipe.hand.second": "2ばんめのて",
-	"mediapipe.hand.right": "みぎて",
-	"mediapipe.hand.left": "ひだりて",
 	"mediapipe.gesture.closedFist": "グー",
 	"mediapipe.gesture.victory": "チョキ",
 	"mediapipe.gesture.openPalm": "パー",
@@ -1744,7 +1723,8 @@ var WASM_BASE_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@".conc
 var MODEL_BASE_URL = 'https://storage.googleapis.com/mediapipe-models';
 
 /**
- * Maximum number of hands / faces / people detected at once.
+ * Maximum number of hands / faces / people detected at once. The blocks
+ * always report the first one (the leftmost on the stage).
  * @type {number}
  */
 var MAX_HANDS = 2;
@@ -2054,7 +2034,7 @@ var EXPRESSIONS = [{
 
 /**
  * Landmark used to order detections from the left of the stage to the right,
- * so that "1" and "2" do not swap when MediaPipe reorders its output.
+ * so that the first one does not change when MediaPipe reorders its output.
  */
 var ORDER_LANDMARK = {
   hand: 0,
@@ -2204,7 +2184,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             KIND: {
               type: ArgumentType.STRING,
               menu: 'kindMenu',
-              defaultValue: 'hand'
+              defaultValue: 'object'
             }
           }
         }, {
@@ -2219,7 +2199,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             KIND: {
               type: ArgumentType.STRING,
               menu: 'kindMenu',
-              defaultValue: 'hand'
+              defaultValue: 'object'
             }
           }
         }, {
@@ -2307,27 +2287,14 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             }
           }
         }, '---', {
-          opcode: 'handCount',
-          blockType: BlockType.REPORTER,
-          text: formatMessage({
-            id: 'mediapipe.handCount',
-            default: '手の数',
-            description: 'number of detected hands'
-          })
-        }, {
           opcode: 'handPosition',
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.handPosition',
-            default: '[HAND] の [PART] の [AXIS]',
+            default: '手の [PART] の [AXIS]',
             description: 'stage position of a hand landmark'
           }),
           arguments: {
-            HAND: {
-              type: ArgumentType.STRING,
-              menu: 'handMenu',
-              defaultValue: '1'
-            },
             PART: {
               type: ArgumentType.STRING,
               menu: 'handPartMenu',
@@ -2344,30 +2311,18 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.handGesture',
-            default: '[HAND] のジェスチャー',
+            default: '手のジェスチャー',
             description: 'name of the gesture a hand is making'
-          }),
-          arguments: {
-            HAND: {
-              type: ArgumentType.STRING,
-              menu: 'handMenu',
-              defaultValue: '1'
-            }
-          }
+          })
         }, {
           opcode: 'isHandGesture',
           blockType: BlockType.BOOLEAN,
           text: formatMessage({
             id: 'mediapipe.isHandGesture',
-            default: '[HAND] が [GESTURE]',
+            default: '手が [GESTURE]',
             description: 'whether a hand is making the gesture'
           }),
           arguments: {
-            HAND: {
-              type: ArgumentType.STRING,
-              menu: 'handMenu',
-              defaultValue: '1'
-            },
             GESTURE: {
               type: ArgumentType.STRING,
               menu: 'gestureMenu',
@@ -2380,7 +2335,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           text: formatMessage({
             id: 'mediapipe.whenGesture',
             default: '手が [GESTURE] になったとき',
-            description: 'runs when any hand starts making the gesture'
+            description: 'runs when the hand starts making the gesture'
           }),
           arguments: {
             GESTURE: {
@@ -2390,26 +2345,14 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             }
           }
         }, '---', {
-          opcode: 'faceCount',
-          blockType: BlockType.REPORTER,
-          text: formatMessage({
-            id: 'mediapipe.faceCount',
-            default: '顔の数',
-            description: 'number of detected faces'
-          })
-        }, {
           opcode: 'facePosition',
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.facePosition',
-            default: '顔 [FACE] の [PART] の [AXIS]',
+            default: '顔の [PART] の [AXIS]',
             description: 'stage position of a face landmark'
           }),
           arguments: {
-            FACE: {
-              type: ArgumentType.NUMBER,
-              defaultValue: 1
-            },
             PART: {
               type: ArgumentType.STRING,
               menu: 'facePartMenu',
@@ -2426,14 +2369,10 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.faceExpression',
-            default: '顔 [FACE] の [EXPRESSION] の強さ',
+            default: '顔の [EXPRESSION] の強さ',
             description: 'strength (0-100) of a face expression'
           }),
           arguments: {
-            FACE: {
-              type: ArgumentType.NUMBER,
-              defaultValue: 1
-            },
             EXPRESSION: {
               type: ArgumentType.STRING,
               menu: 'expressionMenu',
@@ -2441,26 +2380,14 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             }
           }
         }, '---', {
-          opcode: 'poseCount',
-          blockType: BlockType.REPORTER,
-          text: formatMessage({
-            id: 'mediapipe.poseCount',
-            default: '人の数',
-            description: 'number of detected people'
-          })
-        }, {
           opcode: 'posePosition',
           blockType: BlockType.REPORTER,
           text: formatMessage({
             id: 'mediapipe.posePosition',
-            default: '人 [PERSON] の [PART] の [AXIS]',
+            default: '人の [PART] の [AXIS]',
             description: 'stage position of a body landmark'
           }),
           arguments: {
-            PERSON: {
-              type: ArgumentType.NUMBER,
-              defaultValue: 1
-            },
             PART: {
               type: ArgumentType.STRING,
               menu: 'posePartMenu',
@@ -2489,10 +2416,6 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           axisMenu: {
             acceptReporters: false,
             items: 'getAxisMenu'
-          },
-          handMenu: {
-            acceptReporters: true,
-            items: 'getHandMenu'
           },
           gestureMenu: {
             acceptReporters: false,
@@ -2569,21 +2492,21 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     key: "getKindMenu",
     value: function getKindMenu() {
       return this._menuItems([{
-        value: 'hand',
-        id: 'mediapipe.kind.hand',
-        default: '手'
-      }, {
-        value: 'face',
-        id: 'mediapipe.kind.face',
-        default: '顔'
+        value: 'object',
+        id: 'mediapipe.kind.object',
+        default: '物'
       }, {
         value: 'pose',
         id: 'mediapipe.kind.pose',
         default: '体'
       }, {
-        value: 'object',
-        id: 'mediapipe.kind.object',
-        default: '物'
+        value: 'face',
+        id: 'mediapipe.kind.face',
+        default: '顔'
+      }, {
+        value: 'hand',
+        id: 'mediapipe.kind.hand',
+        default: '手'
       }]);
     }
   }, {
@@ -2610,27 +2533,6 @@ var ExtensionBlocks = /*#__PURE__*/function () {
         value: 'y',
         id: 'mediapipe.axis.y',
         default: 'y座標'
-      }]);
-    }
-  }, {
-    key: "getHandMenu",
-    value: function getHandMenu() {
-      return this._menuItems([{
-        value: '1',
-        id: 'mediapipe.hand.first',
-        default: '1番目の手'
-      }, {
-        value: '2',
-        id: 'mediapipe.hand.second',
-        default: '2番目の手'
-      }, {
-        value: 'right',
-        id: 'mediapipe.hand.right',
-        default: '右手'
-      }, {
-        value: 'left',
-        id: 'mediapipe.hand.left',
-        default: '左手'
       }]);
     }
   }, {
@@ -2926,10 +2828,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           landmarks: landmarks
         };
         if (kind === 'hand') {
-          var handedness = result.handedness && result.handedness[i] && result.handedness[i][0];
           var gesture = result.gestures && result.gestures[i] && result.gestures[i][0];
-          // MediaPipe reports the person's own left / right hand.
-          detection.side = handedness ? handedness.categoryName.toLowerCase() : '';
           detection.gesture = gesture ? gesture.categoryName : 'None';
         } else if (kind === 'face') {
           var shapes = result.faceBlendshapes && result.faceBlendshapes[i];
@@ -2992,8 +2891,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
 
     /**
      * The detected things of a kind, numbered from the left of the stage to
-     * the right (like hands, faces and people) so that the numbers do not
-     * swap from frame to frame.
+     * the right so that the numbers do not swap from frame to frame.
      * @param {*} label - value of the object menu.
      * @returns {Array} - the object detections of that kind.
      */
@@ -3011,30 +2909,13 @@ var ExtensionBlocks = /*#__PURE__*/function () {
 
     /**
      * @param {string} kind - key of DETECTORS.
-     * @param {*} number - 1-based number from a block argument.
-     * @returns {?object} - the detection, or null when there is none.
+     * @returns {?object} - the first (leftmost on the stage) detected hand /
+     *   face / person, or null when there is none.
      */
   }, {
-    key: "_detectionAt",
-    value: function _detectionAt(kind, number) {
-      var index = Math.floor(Cast.toNumber(number)) - 1;
-      return this._detections[kind][index] || null;
-    }
-
-    /**
-     * @param {*} hand - value of the hand menu: a number, 'right' or 'left'.
-     * @returns {?object} - the hand detection, or null when there is none.
-     */
-  }, {
-    key: "_handFor",
-    value: function _handFor(hand) {
-      var key = Cast.toString(hand).trim().toLowerCase();
-      if (key === 'right' || key === 'left') {
-        return this._detections.hand.find(function (detection) {
-          return detection.side === key;
-        }) || null;
-      }
-      return this._detectionAt('hand', hand);
+    key: "_detection",
+    value: function _detection(kind) {
+      return this._detections[kind][0] || null;
     }
 
     /**
@@ -3056,19 +2937,14 @@ var ExtensionBlocks = /*#__PURE__*/function () {
 
     // ---- Blocks: hands ----
   }, {
-    key: "handCount",
-    value: function handCount() {
-      return this._detections.hand.length;
-    }
-  }, {
     key: "handPosition",
     value: function handPosition(args) {
-      return this._coordinate(this._handFor(args.HAND), args.PART, args.AXIS);
+      return this._coordinate(this._detection('hand'), args.PART, args.AXIS);
     }
   }, {
     key: "handGesture",
-    value: function handGesture(args) {
-      var hand = this._handFor(args.HAND);
+    value: function handGesture() {
+      var hand = this._detection('hand');
       var gesture = hand && GESTURES.find(function (item) {
         return item.value === hand.gesture;
       });
@@ -3082,33 +2958,27 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "isHandGesture",
     value: function isHandGesture(args) {
-      var hand = this._handFor(args.HAND);
+      var hand = this._detection('hand');
       return Boolean(hand) && hand.gesture === Cast.toString(args.GESTURE);
     }
   }, {
     key: "whenGesture",
     value: function whenGesture(args) {
       var gesture = Cast.toString(args.GESTURE);
-      return this._detections.hand.some(function (hand) {
-        return hand.gesture === gesture;
-      });
+      var hand = this._detection('hand');
+      return Boolean(hand) && hand.gesture === gesture;
     }
 
     // ---- Blocks: faces ----
   }, {
-    key: "faceCount",
-    value: function faceCount() {
-      return this._detections.face.length;
-    }
-  }, {
     key: "facePosition",
     value: function facePosition(args) {
-      return this._coordinate(this._detectionAt('face', args.FACE), args.PART, args.AXIS);
+      return this._coordinate(this._detection('face'), args.PART, args.AXIS);
     }
   }, {
     key: "faceExpression",
     value: function faceExpression(args) {
-      var face = this._detectionAt('face', args.FACE);
+      var face = this._detection('face');
       if (!face) return 0;
       var expression = EXPRESSIONS.find(function (item) {
         return item.value === Cast.toString(args.EXPRESSION);
@@ -3122,14 +2992,9 @@ var ExtensionBlocks = /*#__PURE__*/function () {
 
     // ---- Blocks: body ----
   }, {
-    key: "poseCount",
-    value: function poseCount() {
-      return this._detections.pose.length;
-    }
-  }, {
     key: "posePosition",
     value: function posePosition(args) {
-      return this._coordinate(this._detectionAt('pose', args.PERSON), args.PART, args.AXIS);
+      return this._coordinate(this._detection('pose'), args.PART, args.AXIS);
     }
 
     // ---- Blocks: things ----
