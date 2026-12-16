@@ -94,57 +94,57 @@ describe("blockClass", () => {
 
     test("reporters are empty before anything is detected", () => {
         const block = new blockClass(makeRuntime());
-        expect(block.handCount()).toBe(0);
-        expect(block.faceCount()).toBe(0);
-        expect(block.poseCount()).toBe(0);
-        expect(block.handPosition({ HAND: "1", PART: "8", AXIS: "x" })).toBe("");
-        expect(block.handGesture({ HAND: "1" })).toBe("");
-        expect(block.isHandGesture({ HAND: "1", GESTURE: "Open_Palm" })).toBe(false);
+        expect(block.handPosition({ PART: "8", AXIS: "x" })).toBe("");
+        expect(block.handGesture()).toBe("");
+        expect(block.isHandGesture({ GESTURE: "Open_Palm" })).toBe(false);
         expect(block.whenGesture({ GESTURE: "Open_Palm" })).toBe(false);
         expect(block.isObjectFound({ OBJECT: "cat" })).toBe(false);
         expect(block.objectCount({ OBJECT: "cat" })).toBe(0);
-        expect(block.facePosition({ FACE: 1, PART: "1", AXIS: "x" })).toBe("");
-        expect(block.faceExpression({ FACE: 1, EXPRESSION: "smile" })).toBe(0);
-        expect(block.posePosition({ PERSON: 1, PART: "0", AXIS: "y" })).toBe("");
+        expect(block.facePosition({ PART: "1", AXIS: "x" })).toBe("");
+        expect(block.faceExpression({ EXPRESSION: "smile" })).toBe(0);
+        expect(block.posePosition({ PART: "0", AXIS: "y" })).toBe("");
     });
 
-    test("hands are numbered from the left of the mirrored stage", () => {
+    test("the hand, face and person blocks have no count and no number", () => {
+        const info = new blockClass(makeRuntime()).getInfo();
+        const blocks = info.blocks.filter(item => typeof item === "object");
+        const opcodes = blocks.map(item => item.opcode);
+        ["handCount", "faceCount", "poseCount"].forEach(opcode => {
+            expect(opcodes).not.toContain(opcode);
+        });
+        blocks.forEach(item => {
+            ["HAND", "FACE", "PERSON"].forEach(name => {
+                expect(Object.keys(item.arguments || {})).not.toContain(name);
+            });
+        });
+        expect(info.menus.handMenu).toBeUndefined();
+    });
+
+    test("the hand blocks use the first hand from the left of the mirrored stage", () => {
         const block = new blockClass(makeRuntime(true));
         // Image x 0.25 is stage x +120 when mirrored, image x 0.75 is -120.
         block._setResult("hand", handResult([
             { x: 0.25, y: 0.5, side: "Left", gesture: "Open_Palm" },
             { x: 0.75, y: 0.25, side: "Right", gesture: "Victory" }
         ]));
-        expect(block.handCount()).toBe(2);
-        expect(block.handPosition({ HAND: "1", PART: "8", AXIS: "x" })).toBe(-120);
-        expect(block.handPosition({ HAND: "1", PART: "8", AXIS: "y" })).toBe(90);
-        expect(block.handPosition({ HAND: "2", PART: "8", AXIS: "x" })).toBe(120);
-        expect(block.handPosition({ HAND: "2", PART: "8", AXIS: "y" })).toBe(0);
-        expect(block.handGesture({ HAND: "1" })).toBe("チョキ");
-        expect(block.handGesture({ HAND: "2" })).toBe("パー");
+        expect(block.handPosition({ PART: "8", AXIS: "x" })).toBe(-120);
+        expect(block.handPosition({ PART: "8", AXIS: "y" })).toBe(90);
+        expect(block.handGesture()).toBe("チョキ");
+        expect(block.isHandGesture({ GESTURE: "Victory" })).toBe(true);
+        expect(block.isHandGesture({ GESTURE: "Open_Palm" })).toBe(false);
+        expect(block.whenGesture({ GESTURE: "Victory" })).toBe(true);
+        // the second hand is never the target
+        expect(block.whenGesture({ GESTURE: "Open_Palm" })).toBe(false);
     });
 
-    test("hands are numbered from the left without mirroring too", () => {
+    test("the first hand is the left one without mirroring too", () => {
         const block = new blockClass(makeRuntime(false));
         block._setResult("hand", handResult([
             { x: 0.75, y: 0.5, side: "Left", gesture: "Open_Palm" },
             { x: 0.25, y: 0.5, side: "Right", gesture: "Victory" }
         ]));
-        expect(block.handPosition({ HAND: "1", PART: "0", AXIS: "x" })).toBe(-120);
-        expect(block.handPosition({ HAND: "2", PART: "0", AXIS: "x" })).toBe(120);
-    });
-
-    test("hands can be chosen by right / left", () => {
-        const block = new blockClass(makeRuntime(true));
-        block._setResult("hand", handResult([
-            { x: 0.25, y: 0.5, side: "Left", gesture: "Closed_Fist" }
-        ]));
-        expect(block.handPosition({ HAND: "left", PART: "0", AXIS: "x" })).toBe(120);
-        expect(block.handPosition({ HAND: "right", PART: "0", AXIS: "x" })).toBe("");
-        expect(block.isHandGesture({ HAND: "left", GESTURE: "Closed_Fist" })).toBe(true);
-        expect(block.isHandGesture({ HAND: "left", GESTURE: "Open_Palm" })).toBe(false);
-        expect(block.isHandGesture({ HAND: "right", GESTURE: "Closed_Fist" })).toBe(false);
-        expect(block.whenGesture({ GESTURE: "Closed_Fist" })).toBe(true);
+        expect(block.handPosition({ PART: "0", AXIS: "x" })).toBe(-120);
+        expect(block.handGesture()).toBe("チョキ");
     });
 
     test("an unrecognized gesture reports an empty name", () => {
@@ -152,7 +152,7 @@ describe("blockClass", () => {
         block._setResult("hand", handResult([
             { x: 0.5, y: 0.5, side: "Right", gesture: "None" }
         ]));
-        expect(block.handGesture({ HAND: "1" })).toBe("");
+        expect(block.handGesture()).toBe("");
         expect(block.whenGesture({ GESTURE: "Open_Palm" })).toBe(false);
     });
 
@@ -161,10 +161,8 @@ describe("blockClass", () => {
         block._setResult("hand", handResult([
             { x: 0.5, y: 0.5, side: "Right", gesture: "None" }
         ]));
-        expect(block.handPosition({ HAND: "1", PART: "20", AXIS: "x" })).toBeCloseTo(0);
-        expect(block.handPosition({ HAND: "1", PART: "21", AXIS: "x" })).toBe("");
-        expect(block.handPosition({ HAND: "3", PART: "0", AXIS: "x" })).toBe("");
-        expect(block.handPosition({ HAND: "0", PART: "0", AXIS: "x" })).toBe("");
+        expect(block.handPosition({ PART: "20", AXIS: "x" })).toBeCloseTo(0);
+        expect(block.handPosition({ PART: "21", AXIS: "x" })).toBe("");
     });
 
     test("face positions and expressions", () => {
@@ -179,35 +177,32 @@ describe("blockClass", () => {
                 ]
             }]
         });
-        expect(block.faceCount()).toBe(1);
-        expect(block.facePosition({ FACE: 1, PART: "1", AXIS: "x" })).toBe(120);
-        expect(block.facePosition({ FACE: 1, PART: "473", AXIS: "y" })).toBe(-90);
-        expect(block.facePosition({ FACE: 2, PART: "1", AXIS: "x" })).toBe("");
+        expect(block.facePosition({ PART: "1", AXIS: "x" })).toBe(120);
+        expect(block.facePosition({ PART: "473", AXIS: "y" })).toBe(-90);
         // smile is the average of the left and right mouth corners
-        expect(block.faceExpression({ FACE: 1, EXPRESSION: "smile" })).toBe(70);
-        expect(block.faceExpression({ FACE: 1, EXPRESSION: "jawOpen" })).toBe(26);
+        expect(block.faceExpression({ EXPRESSION: "smile" })).toBe(70);
+        expect(block.faceExpression({ EXPRESSION: "jawOpen" })).toBe(26);
         // a blendshape missing from the result counts as 0
-        expect(block.faceExpression({ FACE: 1, EXPRESSION: "browUp" })).toBe(0);
-        expect(block.faceExpression({ FACE: 1, EXPRESSION: "bogus" })).toBe(0);
+        expect(block.faceExpression({ EXPRESSION: "browUp" })).toBe(0);
+        expect(block.faceExpression({ EXPRESSION: "bogus" })).toBe(0);
     });
 
     test("faces without blendshapes still report positions", () => {
         const block = new blockClass(makeRuntime());
         block._setResult("face", { faceLandmarks: [landmarks(478, 0.5, 0.5)] });
-        expect(block.faceCount()).toBe(1);
-        expect(block.faceExpression({ FACE: 1, EXPRESSION: "smile" })).toBe(0);
+        expect(block.facePosition({ PART: "1", AXIS: "x" })).toBeCloseTo(0);
+        expect(block.faceExpression({ EXPRESSION: "smile" })).toBe(0);
     });
 
     test("pose positions", () => {
         const block = new blockClass(makeRuntime(true));
         block._setResult("pose", {
-            landmarks: [landmarks(33, 0.9, 0.1), landmarks(33, 0.1, 0.9)]
+            landmarks: [landmarks(33, 0.1, 0.9), landmarks(33, 0.9, 0.1)]
         });
-        expect(block.poseCount()).toBe(2);
-        // person 1 is the one on the left of the mirrored stage (image x 0.9)
-        expect(block.posePosition({ PERSON: 1, PART: "0", AXIS: "x" })).toBe(-192);
-        expect(block.posePosition({ PERSON: 1, PART: "0", AXIS: "y" })).toBe(144);
-        expect(block.posePosition({ PERSON: 2, PART: "16", AXIS: "x" })).toBe(192);
+        // the first person is the one on the left of the mirrored stage (image x 0.9)
+        expect(block.posePosition({ PART: "0", AXIS: "x" })).toBe(-192);
+        expect(block.posePosition({ PART: "0", AXIS: "y" })).toBe(144);
+        expect(block.posePosition({ PART: "33", AXIS: "x" })).toBe("");
     });
 
     const objectResult = objects => ({
@@ -334,11 +329,11 @@ describe("blockClass", () => {
         block._enabled.pose = true;
         block.stopDetection({ KIND: "hand" });
         expect(block._enabled.hand).toBe(false);
-        expect(block.handCount()).toBe(0);
-        expect(block.poseCount()).toBe(1);
+        expect(block._detections.hand).toHaveLength(0);
+        expect(block._detections.pose).toHaveLength(1);
         // an unknown kind is ignored
         block.stopDetection({ KIND: "bogus" });
-        expect(block.poseCount()).toBe(1);
+        expect(block._detections.pose).toHaveLength(1);
     });
 
     test("an empty result clears earlier detections", () => {
@@ -347,7 +342,7 @@ describe("blockClass", () => {
             { x: 0.5, y: 0.5, side: "Right", gesture: "Open_Palm" }
         ]));
         block._setResult("hand", { landmarks: [], handedness: [], gestures: [] });
-        expect(block.handCount()).toBe(0);
+        expect(block._detections.hand).toHaveLength(0);
     });
 
     test("turning the video off clears detections", () => {
@@ -359,7 +354,7 @@ describe("blockClass", () => {
         ]));
         block.videoToggle({ VIDEO_STATE: "off" });
         expect(runtime.ioDevices.video.disableVideo).toHaveBeenCalled();
-        expect(block.handCount()).toBe(0);
+        expect(block._detections.hand).toHaveLength(0);
     });
 
     test("video on mirrors, flipped does not, and a refused camera is not an error", async () => {
